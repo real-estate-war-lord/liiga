@@ -1,0 +1,698 @@
+<title>Liiga Manager</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: Energy Manager -linjan kuori. Kiinteä vasen sivupalkki (3 pääkategoriaa), tahmea yläpalkki, yksi työalue.
+   Kolme ulkoasua data-skin-attribuutilla: energy (oletus) · mono (60-30-10) · capman. Lopputulosvärit: koti / jatkoaika / vieras. */
+:root{
+  --bg:#faf9f5; --side:#f5f4ed; --panel:#ffffff; --sunk:#f5f4ed; --hover:#f0eee6;
+  --ink:#141413; --ink2:#3d3d3a; --muted:#73726c; --line:#e8e6dc; --line2:#d9d6ca;
+  --accent:#d97757; --accent2:#c6613f; --accent-bg:#f6e3da; --on-accent:#ffffff;
+  --c-h:#56708f; --c-t:#cf9f22; --c-a:#c4553a; --c-exp:#d9d6ca;
+  --ok:#4f7a3a; --ok-bg:#e8efe1; --warn:#a0601a; --warn-bg:#f8ecd9; --crit:#b3422b; --crit-bg:#f8e3dc; --info:#5e5d59; --info-bg:#f0eee6;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --shadow:0 1px 2px rgba(20,20,19,.04),0 4px 16px rgba(20,20,19,.05);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#262624; --side:#1f1e1d; --panel:#30302e; --sunk:#2b2b29; --hover:#3a3a37;
+  --ink:#faf9f5; --ink2:#d4d2c9; --muted:#a6a39b; --line:#3e3e3a; --line2:#4d4c47;
+  --accent:#d97757; --accent2:#e08a6c; --accent-bg:#4a3128;
+  --c-h:#86a0c0; --c-t:#e3bb4a; --c-a:#e47b5f; --c-exp:#55534d;
+  --ok:#9cc27f; --ok-bg:#2f3a28; --warn:#e2a35a; --warn-bg:#40331f; --crit:#ec8a72; --crit-bg:#45291f; --info:#c2c0b7; --info-bg:#3a3a37;
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 6px 20px rgba(0,0,0,.25);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#262624; --side:#1f1e1d; --panel:#30302e; --sunk:#2b2b29; --hover:#3a3a37;
+  --ink:#faf9f5; --ink2:#d4d2c9; --muted:#a6a39b; --line:#3e3e3a; --line2:#4d4c47;
+  --accent:#d97757; --accent2:#e08a6c; --accent-bg:#4a3128;
+  --c-h:#86a0c0; --c-t:#e3bb4a; --c-a:#e47b5f; --c-exp:#55534d;
+  --ok:#9cc27f; --ok-bg:#2f3a28; --warn:#e2a35a; --warn-bg:#40331f; --crit:#ec8a72; --crit-bg:#45291f; --info:#c2c0b7; --info-bg:#3a3a37;
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 6px 20px rgba(0,0,0,.25);
+}
+/* ---- Neutral Mono 60-30-10: valkoinen 60 %, harmaat pinnat 30 %, yksi sininen korostus 10 % */
+:root[data-skin="mono"]{
+  --bg:#ffffff; --side:#f4f5f6; --panel:#ffffff; --sunk:#f4f5f6; --hover:#eceef0;
+  --ink:#111315; --ink2:#3a3e43; --muted:#6c727a; --line:#e6e8eb; --line2:#d3d7dc;
+  --accent:#2b59c3; --accent2:#1f47a3; --accent-bg:#e5ecfa;
+  --c-h:#2b59c3; --c-t:#9aa1aa; --c-a:#111315; --c-exp:#d3d7dc;
+  --serif:Inter,ui-sans-serif,system-ui,sans-serif; --radius:8px;
+  --shadow:none;
+}
+@media (prefers-color-scheme:dark){:root[data-skin="mono"]:not([data-theme="light"]){
+  --bg:#141517; --side:#1b1c1f; --panel:#1b1c1f; --sunk:#202226; --hover:#262930;
+  --ink:#f2f3f5; --ink2:#c9ccd1; --muted:#8e949c; --line:#2a2d32; --line2:#3a3e45;
+  --accent:#6e94ec; --accent2:#8eacf0; --accent-bg:#1e2a45;
+  --c-h:#6e94ec; --c-t:#6c727a; --c-a:#f2f3f5; --c-exp:#3a3e45;
+}}
+:root[data-skin="mono"][data-theme="dark"]{
+  --bg:#141517; --side:#1b1c1f; --panel:#1b1c1f; --sunk:#202226; --hover:#262930;
+  --ink:#f2f3f5; --ink2:#c9ccd1; --muted:#8e949c; --line:#2a2d32; --line2:#3a3e45;
+  --accent:#6e94ec; --accent2:#8eacf0; --accent-bg:#1e2a45;
+  --c-h:#6e94ec; --c-t:#6c727a; --c-a:#f2f3f5; --c-exp:#3a3e45;
+}
+/* ---- CapMan: metsänvihreä + messinki paperipohjalla */
+:root[data-skin="capman"]{
+  --bg:#f6f4ee; --side:#1f3d2f; --panel:#ffffff; --sunk:#efece3; --hover:#e9e5d9;
+  --ink:#16201b; --ink2:#38443d; --muted:#6d7570; --line:#e3dfd3; --line2:#d0cbbb;
+  --accent:#1f3d2f; --accent2:#2f5a45; --accent-bg:#e1ebe4;
+  --c-h:#1f3d2f; --c-t:#b08d57; --c-a:#8a3b2e; --c-exp:#d0cbbb;
+  --side-ink:#f1eee4; --side-muted:#a9b8ae; --side-hover:#2a4f3d;
+}
+@media (prefers-color-scheme:dark){:root[data-skin="capman"]:not([data-theme="light"]){
+  --bg:#131a16; --side:#0f1f17; --panel:#1b2620; --sunk:#18211c; --hover:#24332a;
+  --ink:#eef0ea; --ink2:#c7cec8; --muted:#8f9a93; --line:#2a3830; --line2:#3a4a40;
+  --accent:#c9a66b; --accent2:#d9b97f; --accent-bg:#3a3222;
+  --c-h:#7fb394; --c-t:#c9a66b; --c-a:#d98a78; --c-exp:#3a4a40;
+  --side-ink:#eef0ea; --side-muted:#8f9a93; --side-hover:#1d3528;
+}}
+:root[data-skin="capman"][data-theme="dark"]{
+  --bg:#131a16; --side:#0f1f17; --panel:#1b2620; --sunk:#18211c; --hover:#24332a;
+  --ink:#eef0ea; --ink2:#c7cec8; --muted:#8f9a93; --line:#2a3830; --line2:#3a4a40;
+  --accent:#c9a66b; --accent2:#d9b97f; --accent-bg:#3a3222;
+  --c-h:#7fb394; --c-t:#c9a66b; --c-a:#d98a78; --c-exp:#3a4a40;
+  --side-ink:#eef0ea; --side-muted:#8f9a93; --side-hover:#1d3528;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.app{display:grid;grid-template-columns:252px 1fr;min-height:100%}
+.side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto;padding:14px 10px;padding-left:max(10px,env(safe-area-inset-left,0px));color:var(--side-ink,var(--ink))}
+.brand{display:flex;align-items:center;gap:10px;padding:8px 10px 18px}
+.brand .mark{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent);flex:none}
+:root[data-skin="capman"] .brand .mark{background:#b08d57}
+.brand b{font:600 19px/1.1 var(--serif);letter-spacing:-.01em}
+.brand small{display:block;font:400 12px var(--sans);color:var(--side-muted,var(--muted));margin-top:2px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--side-ink,var(--ink2));font-size:14px}
+.nav a:hover{background:var(--side-hover,var(--hover))}
+.nav a.on{background:var(--side-hover,var(--hover));font-weight:500}
+.nav a svg{width:17px;height:17px;flex:none;color:var(--side-muted,var(--muted))}
+.nav a.on svg{color:var(--accent)}
+:root[data-skin="capman"] .nav a.on svg{color:#c9a66b}
+.nav a .cnt{margin-left:auto;font:500 11.5px var(--sans);color:var(--side-muted,var(--muted))}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:10px 4px 4px}
+.side-foot h6{margin:0 6px;font:500 12px var(--sans);color:var(--side-muted,var(--muted))}
+.skin{display:flex;flex-direction:column;gap:4px}
+.skin button{display:flex;align-items:center;gap:8px;border:1px solid transparent;background:none;border-radius:8px;padding:6px 8px;cursor:pointer;text-align:left;color:var(--side-ink,var(--ink2));font-size:13px}
+.skin button:hover{background:var(--side-hover,var(--hover))}
+.skin button.on{border-color:var(--side-muted,var(--line2))}
+.skin i{display:flex;gap:2px}.skin i b{width:9px;height:14px;border-radius:2px}
+.side-note{font-size:12px;color:var(--side-muted,var(--muted));padding:0 6px}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 30px;padding-right:max(30px,env(safe-area-inset-right,0px));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;border-bottom:1px solid var(--line)}
+.crumb{display:flex;align-items:baseline;gap:8px;min-width:0;flex:1 1 auto}
+.crumb .c1{color:var(--muted);font-size:14px;white-space:nowrap}
+.crumb .sep{color:var(--line2)}
+.crumb h1{margin:0;font:500 22px/1.2 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.pill{font:400 12.5px var(--sans);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted);background:var(--panel);white-space:nowrap}
+.menu-btn{display:none;background:none;border:1px solid var(--line2);border-radius:8px;padding:4px 10px;cursor:pointer}
+.wrap{padding:22px 30px 120px;padding-right:max(30px,env(safe-area-inset-right,0px));max-width:1380px;width:100%}
+.stack{display:flex;flex-direction:column;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px 22px;box-shadow:var(--shadow);min-width:0}
+.sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.sec-h h2{margin:0;font:500 19px/1.3 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.sec-h .note{font-size:12.5px;color:var(--muted)}
+.sec-h .sp{flex:1}
+.lead{margin:-6px 0 14px;color:var(--ink2);font-size:13.5px;max-width:78ch}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:none;padding:5px 11px;font:500 12.5px var(--sans);color:var(--muted);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+select.sel{border:1px solid var(--line2);background:var(--panel);border-radius:10px;padding:5px 10px;font-size:13px}
+.btn{font:500 13px var(--sans);border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.btn:hover{background:var(--hover)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.st{display:inline-flex;align-items:center;gap:5px;font:500 12px var(--sans);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st.ok{background:var(--ok-bg);color:var(--ok)} .st.warn{background:var(--warn-bg);color:var(--warn)} .st.crit{background:var(--crit-bg);color:var(--crit)} .st.info{background:var(--info-bg);color:var(--info)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* games */
+.day{margin-top:16px}.day:first-child{margin-top:0}
+.day h3{margin:0 0 6px;font:500 12px var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.g{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(220px,2fr) 128px;gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.g .teams{min-width:0}.g .teams b{font-weight:600}.g .teams span{color:var(--muted)}
+.g .teams small{display:block;font-size:12px;color:var(--muted)}
+.pbar{display:flex;height:22px;border-radius:6px;overflow:hidden;font:500 11.5px var(--sans)}
+.pbar div{display:flex;align-items:center;justify-content:center;color:#fff;min-width:0;white-space:nowrap;overflow:hidden}
+.pbar .h{background:var(--c-h)}.pbar .t{background:var(--c-t);color:#1d1a12}.pbar .a{background:var(--c-a)}
+:root[data-skin="mono"] .pbar .a{color:var(--bg)}
+.g .win{text-align:right;font:500 18px/1.1 var(--serif)}.g .win small{display:block;font:400 11.5px var(--sans);color:var(--muted)}
+/* tables */
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{font:500 12px var(--sans);color:var(--muted);text-align:right;padding:8px 8px;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th.l,td.l{text-align:left}
+td .sub{display:block;font-size:11.5px;color:var(--muted)}
+.pc{display:inline-block;min-width:46px;padding:1px 6px;border-radius:6px;text-align:right}
+.rd{display:flex;gap:1px;justify-content:flex-end}.rd i{width:9px;height:18px;border-radius:2px;background:var(--accent);display:block}
+.range{position:relative;height:8px;width:120px;background:var(--sunk);border-radius:4px;display:inline-block;vertical-align:middle}
+.range b{position:absolute;top:0;bottom:0;background:var(--accent);opacity:.35;border-radius:4px}
+.range u{position:absolute;top:-3px;width:2px;height:14px;background:var(--ink)}
+.cut td{border-top:2px solid var(--line2)}
+/* findings */
+details.f{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;position:relative;box-shadow:var(--shadow)}
+details.f+details.f{margin-top:10px}
+details.f>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:14px;align-items:center;padding:14px 16px 14px 20px;cursor:pointer}
+details.f>summary::-webkit-details-marker{display:none}
+details.f>summary:hover{background:var(--hover)}
+details.f .bar{position:absolute;left:0;top:0;bottom:0;width:4px}
+details.f.ok .bar{background:var(--ok)}details.f.warn .bar{background:var(--warn)}details.f.info .bar{background:var(--muted)}
+details.f .t{font-weight:600;font-size:15px}
+details.f .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+details.f .meta span{font-size:12.5px;color:var(--muted)}
+details.f .num{font:500 20px/1.1 var(--serif);text-align:right;white-space:nowrap}details.f .num small{display:block;font:400 11.5px var(--sans);color:var(--muted)}
+details.f .chev{width:9px;height:9px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg);margin-top:-4px;transition:transform .15s}
+details.f[open] .chev{transform:rotate(-135deg);margin-top:4px}
+.fb{padding:4px 20px 18px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px}
+.fb .txt p{margin:12px 0 0;font-size:13.5px;color:var(--ink2);max-width:70ch}
+.fb .txt h4{margin:14px 0 0;font:600 12px var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.fb .ch{padding-top:12px;min-width:0}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ax{font:400 10.5px var(--sans);fill:var(--muted)}
+.axl{font:500 11px var(--sans);fill:var(--ink2)}
+.gl{stroke:var(--line);stroke-width:1}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.facts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.fact{font:400 12.5px var(--sans);border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink2);background:var(--panel)}
+.mono{font-family:var(--mono);font-size:12.5px}
+.prose p{margin:0 0 10px;max-width:74ch;color:var(--ink2);font-size:13.5px}
+.prose h3{margin:16px 0 6px;font:500 16px var(--serif)}
+.prose ul{margin:0 0 10px;padding-left:18px;color:var(--ink2);font-size:13.5px;max-width:74ch}
+.hit{color:var(--ok);font-weight:600}.miss{color:var(--muted)}
+details.more summary{cursor:pointer;font-weight:500;color:var(--ink2);font-size:13.5px}
+#tip{position:fixed;pointer-events:none;z-index:80;background:var(--ink);color:var(--bg);font:400 12px/1.45 var(--sans);padding:7px 10px;border-radius:8px;max-width:280px;opacity:0;transition:opacity .08s}
+/* assistant */
+.ai-fab{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:12px 18px 12px 14px;font:500 14.5px var(--sans);box-shadow:0 6px 24px rgba(20,20,19,.2);cursor:pointer}
+:root[data-skin="capman"][data-theme="dark"] .ai-fab{color:#16201b}
+.ai-fab:hover{background:var(--accent2)}
+.ai-fab svg{width:20px;height:20px}
+.ai{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:70;width:min(460px,calc(100vw - 32px));height:min(680px,calc(100vh - 48px));background:var(--bg);border:1px solid var(--line2);border-radius:18px;box-shadow:0 18px 60px rgba(20,20,19,.22);display:flex;flex-direction:column;overflow:hidden}
+.ai-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--sunk)}
+.ai-h .mark{width:26px;height:26px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent)}
+.ai-h b{font:500 16px var(--serif)}.ai-h small{display:block;font-size:11.5px;color:var(--muted)}
+.ai-h .sp{flex:1}
+.ai-h button{background:none;border:0;border-radius:8px;padding:6px;cursor:pointer;color:var(--muted)}
+.ai-h button:hover{background:var(--hover);color:var(--ink)}
+.ai-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.ai-hello h3{margin:0 0 6px;font:400 22px/1.2 var(--serif)}
+.ai-hello p{margin:0;color:var(--ink2);font-size:13.5px}
+.ai-sugg{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.ai-sugg button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;font-size:13px;color:var(--ink2)}
+.ai-sugg button:hover{border-color:var(--accent);color:var(--ink)}
+.m-u{align-self:flex-end;max-width:85%;background:var(--hover);border-radius:14px;padding:9px 13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m-a{max-width:100%;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.ai-in{padding:10px 12px 12px;border-top:1px solid var(--line)}
+.ai-box{display:flex;gap:8px;align-items:flex-end;border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:6px 6px 6px 12px}
+.ai-box textarea{flex:1;border:0;background:none;resize:none;outline:none;max-height:140px;padding:5px 0}
+.ai-box button{width:34px;height:34px;border-radius:10px;border:0;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer}
+.ai-box button:disabled{opacity:.45;cursor:default}
+@media (max-width:1050px){.fb{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;inset:0 auto 0 0;width:270px;z-index:30;transform:translateX(-100%);transition:transform .18s;padding-top:calc(14px + env(safe-area-inset-top,0px))}
+  .side.open{transform:none}
+  .menu-btn{display:inline-block}
+  .top{padding:10px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .wrap{padding:16px 16px 110px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .top .pill{display:none}
+  .g{grid-template-columns:minmax(0,1fr) 92px;gap:8px 12px}.g .pb{grid-column:1/3;grid-row:2}
+}
+@media (max-width:520px){.panel{padding:16px}details.f>summary{grid-template-columns:minmax(0,1fr) 18px}details.f .num{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- V2 lisäykset: ryhmitelty sivupalkki, huomiot, markkinasarakkeet, valintaloki */
+.nav h6{margin:14px 10px 4px;font:500 11.5px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--side-muted,var(--muted))}
+.nav h6:first-child{margin-top:0}
+.nav a .cnt.crit{background:var(--crit-bg);color:var(--crit);border-radius:999px;padding:0 7px}
+.nav a .cnt.warn{background:var(--warn-bg);color:var(--warn);border-radius:999px;padding:0 7px}
+details.al{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;position:relative}
+details.al+details.al{margin-top:8px}
+details.al>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:14px;align-items:center;padding:12px 14px 12px 20px;cursor:pointer}
+details.al>summary::-webkit-details-marker{display:none}
+details.al>summary:hover{background:var(--hover)}
+details.al .bar{position:absolute;left:0;top:0;bottom:0;width:4px}
+details.al.crit .bar{background:var(--crit)}details.al.warn .bar{background:var(--warn)}details.al.info .bar{background:var(--muted)}
+details.al.acked{opacity:.62}
+details.al .t{font-weight:600;font-size:14.5px}
+details.al .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:3px}
+details.al .meta span{font-size:12px;color:var(--muted)}
+details.al .num{font:500 19px/1.1 var(--serif);text-align:right;white-space:nowrap}details.al .num small{display:block;font:400 11.5px var(--sans);color:var(--muted)}
+details.al .chev{width:9px;height:9px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg);margin-top:-4px;transition:transform .15s}
+details.al[open] .chev{transform:rotate(-135deg);margin-top:4px}
+details.al .ib{padding:4px 20px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+details.al .ib p{margin:10px 0 0;font-size:13.5px;color:var(--ink2);max-width:80ch}
+.ackrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ackrow input{flex:1;min-width:180px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);padding:6px 10px;font-size:13px}
+.ackinfo{font-size:12.5px;color:var(--muted)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 12px}
+.filters button{border:1px solid var(--line2);background:var(--panel);color:var(--ink2);border-radius:999px;padding:4px 11px;font:500 12.5px var(--sans);cursor:pointer}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button b{font-weight:600;margin-left:4px;opacity:.7}
+.g{grid-template-columns:minmax(150px,1.1fr) minmax(220px,2fr) minmax(150px,auto) 112px}
+.mk{font-size:12px;color:var(--muted);line-height:1.45;min-width:0}
+.mk b{color:var(--ink);font-weight:600}
+.mk .ev{display:inline-block;padding:0 6px;border-radius:6px;font-weight:600}
+.mk .ev.pos{background:var(--ok-bg);color:var(--ok)}
+.mk .ev.neg{color:var(--muted)}
+.tag{display:inline-block;font:500 11px var(--sans);padding:1px 7px;border-radius:999px;background:var(--accent-bg);color:var(--accent2);margin-left:6px;vertical-align:1px}
+.spark{display:block;width:84px;height:22px}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.pl div{padding:10px 14px;border-right:1px solid var(--line)}
+.pl div:last-child{border-right:0}
+.pl b{display:block;font:500 18px var(--serif)}.pl span{font-size:12px;color:var(--muted)}
+td.win{color:var(--ok);font-weight:600}td.loss{color:var(--crit)}td.open{color:var(--muted)}
+.empty{padding:18px;border:1px dashed var(--line2);border-radius:12px;color:var(--muted);font-size:13.5px;background:var(--sunk)}
+@media (max-width:1100px){.g{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 96px}.g .mk{grid-column:1/-1}}
+@media (max-width:860px){.g{grid-template-columns:minmax(0,1fr) 92px}.g .pb{grid-column:1/3;grid-row:2}.g .mk{grid-column:1/3}}
+@media (max-width:520px){details.al>summary{grid-template-columns:minmax(0,1fr) 18px}details.al .num{display:none}}
+/* ---- Live */
+.lv{border-top:1px solid var(--line);padding:14px 0}
+.lv-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}.lv-h b{font-size:15px}.lv-h small{color:var(--muted);font-size:12px}
+.lv-in{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.lv-in label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted);min-width:0}
+.lv-in input,.lv-in select{border:1px solid var(--line2);border-radius:8px;background:var(--bg);padding:5px 8px;font-size:13px;min-width:0;width:100%}
+.lv-kv{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0;font-size:12.5px;color:var(--muted)}.lv-kv b{color:var(--ink);font:500 15px var(--serif)}
+.lv-t{width:100%;border-collapse:collapse;font-size:12.5px}.lv-t th,.lv-t td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line)}.lv-t th:first-child,.lv-t td:first-child{text-align:left}
+.lv-t th{font-weight:500;color:var(--muted)}.lv-t .ev{display:inline-block;padding:0 6px;border-radius:6px;font-weight:600}.lv-t .ev.pos{background:var(--ok-bg);color:var(--ok)}.lv-t .ev.neg{color:var(--muted)}
+.lv-heat td{text-align:center}
+.lv-note{font-size:12.5px;color:var(--muted);margin:8px 0 0;max-width:90ch}
+@media (max-width:900px){.lv-in{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:520px){.lv-in{grid-template-columns:repeat(2,minmax(0,1fr))}.lv-t{font-size:11.5px}.lv-t th,.lv-t td{padding:4px 4px}}
+</style>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand"><span class="mark"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 15 13 4"/><path d="M13 4c1.2 1.4 2.6 1.6 3.5 1"/><circle cx="6.5" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg></span><div><b>Liiga Manager</b><small>Runkosarja 2026–27 · malli V2</small></div></div>
+    <nav class="nav" id="nav">
+      <h6>Ennusteet</h6>
+      <a href="#live" data-r="live"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="2.2" fill="currentColor" stroke="none"/><path d="M5.8 5.8a6 6 0 0 0 0 8.4M14.2 5.8a6 6 0 0 1 0 8.4"/></svg>Live-ottelut<span class="cnt warn" id="cntLv"></span></a>
+      <a href="#nyt" data-r="nyt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 3a5 5 0 0 0-5 5v3.5L3.5 14h13L15 11.5V8a5 5 0 0 0-5-5zM8 16.5a2 2 0 0 0 4 0"/></svg>Huomiot ja ottelut<span class="cnt" id="cntAl"></span></a>
+      <a href="#kausi" data-r="kausi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 16 8 10l3 3 6-8"/><path d="M13 5h4v4"/></svg>Kausi</a>
+      <h6>Analyysi</h6>
+      <a href="#joukkueet" data-r="joukkueet"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>Joukkueet</a>
+      <a href="#maalivahdit" data-r="maalivahdit"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 16V5h14v11"/><path d="M3 9h14M7 5v11M13 5v11"/></svg>Maalivahdit</a>
+      <h6>Tutkimus</h6>
+      <a href="#loki" data-r="loki"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg>Valintaloki<span class="cnt" id="cntPk"></span></a>
+      <a href="#ilmiot" data-r="ilmiot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.5 12.5 4.5 4.5" stroke-linecap="round"/></svg>Ilmiöt ja tekijät</a>
+      <a href="#malli" data-r="malli"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6z"/><path d="M3 6l7 3.5L17 6M10 9.5v8"/></svg>Malli</a>
+    </nav>
+    <div class="side-foot">
+      <h6>Ulkoasu</h6>
+      <div class="skin" id="skin">
+        <button type="button" data-s="energy"><i><b style="background:#faf9f5;border:1px solid #d9d6ca"></b><b style="background:#d97757"></b><b style="background:#56708f"></b></i>Energy Manager</button>
+        <button type="button" data-s="mono"><i><b style="background:#fff;border:1px solid #d3d7dc"></b><b style="background:#9aa1aa"></b><b style="background:#2b59c3"></b></i>Neutral Mono 60-30-10</button>
+        <button type="button" data-s="capman"><i><b style="background:#f6f4ee;border:1px solid #d0cbbb"></b><b style="background:#1f3d2f"></b><b style="background:#b08d57"></b></i>CapMan</button>
+      </div>
+      <p class="side-note" id="sideNote"></p>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <button class="menu-btn" id="menuBtn" aria-label="Valikko">☰</button>
+      <div class="crumb"><span class="c1">Liiga Manager</span><span class="sep">/</span><h1 id="c2">Huomiot ja ottelut</h1></div>
+      <span class="pill" id="freshPill"></span>
+    </header>
+    <div class="wrap" id="view"></div>
+  </main>
+</div>
+<button class="ai-fab" id="aiFab" type="button" hidden><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l1.6 4.6L16 8l-4.4 1.4L10 14l-1.6-4.6L4 8l4.4-1.4zM15.5 13l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Kysy Claudelta</button>
+<section class="ai" id="ai" hidden aria-label="Claude-avustaja">
+  <div class="ai-h"><span class="mark"><svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor"><path d="M10 2l1.6 4.6L16 8l-4.4 1.4L10 14l-1.6-4.6L4 8l4.4-1.4z"/></svg></span><div><b>Claude</b><small>Tilastoanalyytikko · Liiga Manager</small></div><span class="sp"></span>
+    <button type="button" id="aiNew" title="Uusi keskustelu" aria-label="Uusi keskustelu"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></button>
+    <button type="button" id="aiClose" title="Sulje" aria-label="Sulje"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
+  <div class="ai-body" id="aiBody"></div>
+  <div class="ai-in"><div class="ai-box"><textarea id="aiText" rows="1" placeholder="Kysy otteluista, joukkueista tai mallista…" aria-label="Kysymys"></textarea><button type="button" id="aiSend" aria-label="Lähetä"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button></div></div>
+</section>
+<div id="tip"></div>
+<script type="application/json" id="data">/*__DATA__*/</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = (x, d=0) => x==null ? '–' : (x*100).toFixed(d).replace('.', ',') + ' %';
+const num = (x, d=1) => x==null ? '–' : Number(x).toFixed(d).replace('.', ',').replace('-', '−');
+const sgn = (x, d=1) => x==null ? '–' : (x>0?'+':'') + num(x, d);
+const WD = ['su','ma','ti','ke','to','pe','la'];
+const fdate = s => { const d = new Date(s+'T12:00:00'); return WD[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth()+1) + '.'; };
+const tip = $('#tip');
+document.addEventListener('mousemove', e => { const t = e.target.closest('[data-tip]'); if (t) { tip.innerHTML = t.dataset.tip; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 14, innerWidth - 290) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; } else tip.style.opacity = 0; });
+
+/* ---------- skin ---------- */
+function setSkin(s){ if (s === 'energy') document.documentElement.removeAttribute('data-skin'); else document.documentElement.setAttribute('data-skin', s);
+  document.querySelectorAll('#skin button').forEach(b => b.classList.toggle('on', b.dataset.s === s)); try { localStorage.setItem('liiga-skin', s); } catch(e){} }
+document.querySelectorAll('#skin button').forEach(b => b.onclick = () => setSkin(b.dataset.s));
+let sk = 'energy'; try { sk = localStorage.getItem('liiga-skin') || 'energy'; } catch(e){} setSkin(sk);
+$('#freshPill').textContent = 'Tulokset ' + fdate(D.asof) + ' asti · ' + D.n_left + ' ottelua jäljellä';
+$('#sideNote').textContent = 'Lähde: liiga.fi (ottelut, xG, kokoonpanot, maalivahdit, jäähyt) ja Veikkauksen ennakkokertoimet. Malli V2.';
+
+/* ---------- jaettu tila: kuittaukset ja valintaloki (db) ---------- */
+let db = null, ACKS = {}, PICKS = [], dbState = 'loading';
+(async () => {
+  try { db = await window.claude?.use?.('db'); } catch(e) { db = null; }
+  if (!db) { dbState = 'off'; rerender(); return; }
+  db.collection('acks').onSnapshot(s => { ACKS = {}; s.docs.forEach(d => ACKS[d.id] = d.data()); dbState = 'ok'; rerender(); }, () => { dbState = 'err'; rerender(); });
+  db.collection('picks').onSnapshot(s => { PICKS = s.docs.map(d => ({id: d.id, ...d.data()})); dbState = 'ok'; rerender(); }, () => { dbState = 'err'; rerender(); });
+})();
+async function ack(id, note){ if (!db) return; try { await db.collection('acks').doc(id).set({note: note || '', at: new Date().toISOString()}); } catch(e){ alertMsg('Kuittaus ei tallentunut: ' + (e.message || e.code)); } }
+async function unack(id){ if (!db) return; try { await db.collection('acks').doc(id).delete(); } catch(e){} }
+function alertMsg(t){ const el = $('#msg'); if (el) el.textContent = t; }
+
+/* ---------- reititys ---------- */
+const VIEWS = {live:'Live-ottelut', nyt:'Huomiot ja ottelut', kausi:'Kausi', joukkueet:'Joukkueet', maalivahdit:'Maalivahdit', loki:'Valintaloki', ilmiot:'Ilmiöt ja tekijät', malli:'Malli'};
+let cur = 'nyt', alFilter = 'open', teamFilter = '';
+function route(){ let r = location.hash.slice(1); if (!VIEWS[r]) r = 'nyt'; cur = r;
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === r)); $('#c2').textContent = VIEWS[r];
+  rerender(); $('#side').classList.remove('open'); window.scrollTo(0,0); }
+function rerender(){
+  const open = D.alerts.filter(a => !ACKS[a.id]), crit = open.filter(a => a.lv === 'crit').length;
+  const c = $('#cntAl'); c.textContent = open.length; c.className = 'cnt' + (crit ? ' crit' : open.length ? ' warn' : '');
+  $('#cntPk').textContent = PICKS.length || ''; $('#cntLv').textContent = D.live.games.length;
+  ({live: viewLive, nyt: viewNow, kausi: viewSeason, joukkueet: viewTeams, maalivahdit: viewGoalies, loki: viewLog, ilmiot: viewPhen, malli: viewModel})[cur]();
+}
+addEventListener('hashchange', route); $('#menuBtn').onclick = () => $('#side').classList.toggle('open');
+
+/* ---------- Huomiot ja ottelut ---------- */
+function alertCard(a){
+  const k = ACKS[a.id];
+  return `<details class="al ${a.lv} ${k ? 'acked' : ''}"><summary><span class="bar"></span><div><div class="t">${esc(a.title)}</div><div class="meta"><span class="st ${a.lv}">${esc(a.cat)}</span>${k ? `<span>Kuitattu ${new Date(k.at).toLocaleDateString('fi-FI')}${k.note ? ': ' + esc(k.note) : ''}</span>` : ''}</div></div><div class="num">${esc(a.num)}<small>${esc(a.numL)}</small></div><span class="chev"></span></summary>
+   <div class="ib"><p>${esc(a.text)}</p>
+   ${dbState === 'ok' ? (k ? `<div class="ackrow"><button class="btn" data-unack="${esc(a.id)}">Palauta avoimeksi</button></div>` : `<div class="ackrow"><input id="n-${esc(a.id)}" placeholder="Kuittauksen syy (valinnainen)" aria-label="Kuittauksen syy"><button class="btn" data-ack="${esc(a.id)}">Kuittaa</button></div>`) : `<span class="ackinfo">${dbState === 'loading' ? 'Kuittaukset latautuvat…' : 'Kuittaukset eivät ole käytettävissä tässä näkymässä.'}</span>`}
+   </div></details>`;
+}
+function gameRow(g){
+  const lab = p => p >= .12 ? Math.round(p*100) + ' %' : '';
+  const fav = g.p_home_final >= .5 ? g.home : g.away, pf = Math.max(g.p_home_final, 1 - g.p_home_final);
+  const tt = `<b>${esc(g.home)}–${esc(g.away)}</b><br>Koti 60 min: ${pct(g.pH)} · tasan: ${pct(g.pT)} · vieras 60 min: ${pct(g.pA)}<br>Odotetut maalit ${num(g.xg_h,2)}–${num(g.xg_a,2)}`;
+  let mk = '<div class="mk">Ei kertoimia vielä</div>';
+  if (g.mkt) { const ev = g.ev, j = ev.indexOf(Math.max(...ev)), nm = ['1','X','2'][j];
+    mk = `<div class="mk">Markkina ${g.mkt.map(x => Math.round(x*100)).join(' / ')} %<br>Kertoimet ${g.odds.map(x => num(x,2)).join(' / ')}<br>Paras odotusarvo: <b>${nm}</b> <span class="ev ${ev[j] > 0 ? 'pos' : 'neg'}">${sgn(ev[j]*100,0)} %</span></div>`; }
+  return `<div class="g"><div class="teams"><b>${esc(g.home)}</b> <span>–</span> <b>${esc(g.away)}</b>${g.today ? '<span class="tag">tänään</span>' : ''}<small>Odotetut maalit ${num(g.xg_h)}–${num(g.xg_a)}</small></div>
+    <div class="pb"><div class="pbar" data-tip="${esc(tt)}"><div class="h" style="width:${g.pH*100}%">${lab(g.pH)}</div><div class="t" style="width:${g.pT*100}%">${lab(g.pT)}</div><div class="a" style="width:${g.pA*100}%">${lab(g.pA)}</div></div></div>
+    ${mk}<div class="win">${pct(pf)}<small>${esc(fav)} voittaa</small></div></div>`;
+}
+function viewNow(){
+  const open = D.alerts.filter(a => !ACKS[a.id]), acked = D.alerts.filter(a => ACKS[a.id]);
+  const list = alFilter === 'open' ? open : alFilter === 'acked' ? acked : D.alerts;
+  const teams = [...new Set(D.upcoming.flatMap(g => [g.home, g.away]))].sort((a,b) => a.localeCompare(b,'fi'));
+  let ups = D.upcoming;
+  if (teamFilter) ups = ups.filter(g => g.home === teamFilter || g.away === teamFilter).slice(0, 14);
+  else { const days = [...new Set(ups.map(g => g.date))].slice(0, 3); ups = ups.filter(g => days.includes(g.date)); }
+  const byDay = {}; ups.forEach(g => (byDay[g.date] = byDay[g.date] || []).push(g));
+  $('#view').innerHTML = `<div class="stack">
+   <section class="panel"><div class="sec-h"><h2>Huomiot</h2><span class="note">Malli vs. markkina, tuuri vs. taso, kokoonpanot, sarjatilanne, maalivahdit</span></div>
+    <div class="filters"><button data-f="open" class="${alFilter==='open'?'on':''}">Avoimet<b>${open.length}</b></button><button data-f="acked" class="${alFilter==='acked'?'on':''}">Kuitatut<b>${acked.length}</b></button><button data-f="all" class="${alFilter==='all'?'on':''}">Kaikki<b>${D.alerts.length}</b></button></div>
+    <div id="msg" class="ackinfo"></div>
+    ${list.length ? list.map(alertCard).join('') : '<div class="empty">Ei avoimia huomioita.</div>'}
+   </section>
+   <section class="panel"><div class="sec-h"><h2>${teamFilter ? esc(teamFilter) + ': seuraavat ottelut' : 'Seuraavat ottelut'}</h2><span class="sp"></span>
+    <select class="sel" id="teamSel" aria-label="Joukkue"><option value="">Kaikki · 3 seuraavaa pelipäivää</option>${teams.map(t => `<option ${t===teamFilter?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+    <div class="legend" style="margin:-4px 0 12px"><span><i style="background:var(--c-h)"></i>Kotivoitto 60 min</span><span><i style="background:var(--c-t)"></i>Tasan → JA/VL</span><span><i style="background:var(--c-a)"></i>Vierasvoitto 60 min</span><span style="color:var(--muted)">Markkina = Veikkauksen ennakkokertoimet marginaali poistettuna. Tämän illan kertoimet haettu ennen ottelua.</span></div>
+    ${Object.entries(byDay).map(([d, gs]) => `<div class="day"><h3>${fdate(d)}</h3>${gs.map(gameRow).join('')}</div>`).join('')}
+   </section></div>`;
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { alFilter = b.dataset.f; viewNow(); });
+  document.querySelectorAll('[data-ack]').forEach(b => b.onclick = e => { e.preventDefault(); const id = b.dataset.ack; ack(id, document.getElementById('n-' + id)?.value); });
+  document.querySelectorAll('[data-unack]').forEach(b => b.onclick = e => { e.preventDefault(); unack(b.dataset.unack); });
+  $('#teamSel').onchange = e => { teamFilter = e.target.value; viewNow(); };
+}
+
+/* ---------- Kausi ---------- */
+function heat(p, kind){ if (p < .005) return `<span class="pc" style="color:var(--muted)">–</span>`;
+  const col = kind === 'bad' ? 'var(--crit)' : 'var(--ok)'; return `<span class="pc" style="background:color-mix(in srgb,${col} ${Math.round(p*38)}%,transparent)">${p >= .995 ? '>99 %' : pct(p)}</span>`; }
+function viewSeason(){
+  const S = D.sim.slice().sort((a,b) => a.exp_rank - b.exp_rank);
+  const mn = Math.min(...S.map(s => s.p10)), mx = Math.max(...S.map(s => s.p90)), x = v => (v - mn) / (mx - mn) * 100;
+  $('#view').innerHTML = `<div class="stack"><section class="panel"><div class="sec-h"><h2>Runkosarjan lopputaulukko</h2><span class="note">${D.n_sims.toLocaleString('fi-FI')} simulaatiota jäljellä olevista ${D.n_left} ottelusta</span></div>
+   <p class="lead">Sijat 1–12 pudotuspeleihin (1–4 suoraan puolivälieriin), 13–16 karsintasarjaan, 17. putoaa suoraan. Pistejana näyttää 80 %:n vaihteluvälin ja odotusarvon. Jatkoajan voittaja arvotaan tasoeron mukaan, voittolaukaukset 50/50.</p>
+   <div class="tbl-wrap"><table><thead><tr><th class="l">#</th><th class="l">Joukkue</th><th>Pist. nyt</th><th>Odotetut pisteet</th><th></th><th>Top 4</th><th>Pudotuspelit</th><th>Karsinta</th><th>Suora putoaminen</th><th>Sijajakauma 1 → 17</th></tr></thead><tbody>
+   ${S.map((s, i) => { const rd = s.rank_dist, tot = rd.reduce((a,b) => a+b, 0), m = Math.max(...rd);
+     return `<tr class="${i===12||i===16?'cut':''}"><td class="l">${i+1}</td><td class="l"><b>${esc(s.team)}</b><span class="sub">${s.gp} ottelua</span></td><td>${s.pts_now}</td>
+      <td><span class="range" data-tip="${esc(s.team)}: 80 %:n todennäköisyydellä ${s.p10}–${s.p90} p"><b style="left:${x(s.p10)}%;width:${x(s.p90)-x(s.p10)}%"></b><u style="left:${x(s.exp_pts)}%"></u></span></td><td>${Math.round(s.exp_pts)}</td>
+      <td>${heat(s.p_top4)}</td><td>${heat(s.p_top12)}</td><td>${heat(s.p_releg_series,'bad')}</td><td>${heat(s.p_last,'bad')}</td>
+      <td><div class="rd">${rd.map((c,k) => `<i style="opacity:${c ? Math.max(.08, c/m) : .04}" data-tip="${esc(s.team)}: sija ${k+1} · ${pct(c/tot,1)}"></i>`).join('')}</div></td></tr>`; }).join('')}
+   </tbody></table></div></section>
+   <section class="panel"><details class="more"><summary>Kauden ennusteet vs. toteuma (${D.season_track.n} ottelua, V2 walk-forward, todennäköisin lopputulos osui ${pct(D.season_track.acc)})</summary>
+    <div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th class="l">Päivä</th><th class="l">Ottelu</th><th>Tulos</th><th>Koti 60'</th><th>Tasan</th><th>Vieras 60'</th><th class="l">Todennäköisin</th></tr></thead><tbody>
+    ${D.played.slice().reverse().map(p => { const f = ['H','T','A'][[p.pH,p.pT,p.pA].indexOf(Math.max(p.pH,p.pT,p.pA))], ok = f === p.res;
+      return `<tr><td class="l">${fdate(p.date)}</td><td class="l">${esc(p.home)} – ${esc(p.away)}</td><td>${p.hg}–${p.ag}${p.ot!=='REG'?' '+(p.ot==='OT'?'ja':'vl'):''}</td><td>${pct(p.pH)}</td><td>${pct(p.pT)}</td><td>${pct(p.pA)}</td><td class="l ${ok?'hit':'miss'}">${ok?'osui':'ei'}</td></tr>`; }).join('')}
+    </tbody></table></div></details></section></div>`;
+}
+
+/* ---------- Joukkueet ---------- */
+function spark(vals){ const W = 84, H = 22; if (!vals || vals.length < 2) return '';
+  const X = i => i/(vals.length-1)*W, Y = v => H - 2 - (v - .3)/(.4)*(H-4);
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="var(--line2)" stroke-dasharray="2 2"/><polyline fill="none" stroke="var(--accent)" stroke-width="1.6" points="${vals.map((v,i) => X(i)+','+Y(Math.max(.3,Math.min(.7,v)))).join(' ')}"/><circle cx="${X(vals.length-1)}" cy="${Y(Math.max(.3,Math.min(.7,vals[vals.length-1])))}" r="2.4" fill="var(--accent)"/></svg>`; }
+function viewTeams(){
+  const T = D.teams.slice().sort((a,b) => a.pos - b.pos);
+  $('#view').innerHTML = `<div class="stack"><section class="panel"><div class="sec-h"><h2>Joukkueet tällä kaudella</h2><span class="note">Lajittelu: sarjasijoitus</span></div>
+   <p class="lead">xG-osuus kertoo pelin tasosta, maaliosuus tuloksista. Kun ne eroavat paljon, ero yleensä kapenee: viimeistely- ja torjuntaylijäämä ei historiallisesti pysy. Kokoonpano = pelanneiden pelaajien pistevahvuus, viimeisen ottelun poikkeama kauden keskiarvosta.</p>
+   <div class="tbl-wrap"><table><thead><tr><th class="l">#</th><th class="l">Joukkue</th><th>Ott.</th><th>Pist.</th><th>Maalit</th><th>xG</th><th>Maali-%</th><th>xG-%</th><th class="l">xG-% 5 ott.</th><th>YV-%</th><th>AV-%</th><th>Jäähyt/ott.</th><th>Kokoonpano nyt</th><th class="l">Vire</th></tr></thead><tbody>
+   ${T.map(t => { const dl = t.g_share - t.xg_share;
+     return `<tr><td class="l">${t.pos}</td><td class="l"><b>${esc(t.team)}</b></td><td>${t.gp}</td><td>${t.pts}</td><td>${t.gf}–${t.ga}</td><td>${num(t.xgf)}–${num(t.xga)}</td>
+     <td>${pct(t.g_share)}</td><td><span data-tip="Maaliosuus − xG-osuus ${sgn(dl*100,0)} pp" style="${Math.abs(dl) >= .07 ? 'color:var(--warn);font-weight:600' : ''}">${pct(t.xg_share)}</span></td><td class="l">${spark(t.xg_roll)}</td>
+     <td>${pct(t.pp)}</td><td>${pct(t.pk)}</td><td>${num(t.pen_pg)}</td><td style="${t.last_lin_dev <= -.6 ? 'color:var(--crit);font-weight:600' : ''}">${sgn(t.last_lin_dev)}</td><td class="l mono">${esc(t.form)}</td></tr>`; }).join('')}
+   </tbody></table></div></section>
+   <section class="panel"><div class="sec-h"><h2>Voimaluvut nyt</h2><span class="note">Hyökkäys ja puolustus suhteessa sarjan keskitasoon (V2)</span></div><div class="chart" id="strengthChart"></div></section></div>`;
+  drawStrength();
+}
+function drawStrength(){
+  const S = D.teams, W = 760, H = 380, P = {l:48, r:24, t:18, b:44};
+  const xs = S.map(s => s.att), ys = S.map(s => s.def), pad = .04;
+  const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
+  const X = v => P.l + (v - x0)/(x1 - x0)*(W - P.l - P.r), Y = v => H - P.b - (v - y0)/(y1 - y0)*(H - P.t - P.b);
+  const pt = v => (v >= 0 ? '+' : '') + Math.round((Math.exp(v) - 1)*100) + ' %';
+  let g = `<line class="gl" x1="${X(0)}" x2="${X(0)}" y1="${P.t}" y2="${H-P.b}"/><line class="gl" x1="${P.l}" x2="${W-P.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  [-.3,-.2,-.1,0,.1,.2,.3].forEach(v => { if (v > x0 && v < x1) g += `<text class="ax" x="${X(v)}" y="${H-P.b+16}" text-anchor="middle">${pt(v)}</text>`; if (v > y0 && v < y1) g += `<text class="ax" x="${P.l-6}" y="${Y(v)+4}" text-anchor="end">${pt(v)}</text>`; });
+  g += `<text class="axl" x="${W-P.r}" y="${H-6}" text-anchor="end">Hyökkäys: maaleja enemmän kuin keskitaso →</text><text class="axl" x="${P.l}" y="${P.t-4}">↑ Puolustus: päästää vähemmän</text>`;
+  S.forEach(s => { g += `<g data-tip="<b>${esc(s.team)}</b><br>Hyökkäys ${pt(s.att)} · puolustus ${pt(s.def)}<br>Odotetut pisteet ${Math.round(s.exp_pts)}"><circle cx="${X(s.att)}" cy="${Y(s.def)}" r="6" fill="var(--accent)" fill-opacity=".85"/><text class="axl" x="${X(s.att)+9}" y="${Y(s.def)+4}">${esc(s.team)}</text></g>`; });
+  $('#strengthChart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Joukkueiden hyökkäys ja puolustus">${g}</svg>`;
+}
+
+/* ---------- Maalivahdit ---------- */
+function viewGoalies(){
+  const G = D.goalies.slice().sort((a,b) => a.team.localeCompare(b.team,'fi') || b.starts - a.starts);
+  $('#view').innerHTML = `<div class="stack"><section class="panel"><div class="sec-h"><h2>Aloittavat maalivahdit 2026–27</h2><span class="note">Torjuntaylijäämä = vastustajan xG − päästetyt (tyhjät maalit pois), suhteessa sarjan keskitasoon</span></div>
+   <p class="lead">Testeissä maalivahdin vire ei ennustanut tuloksia joukkueen voimaluvun lisäksi: joukkueen puolustusluku sisältää jo maalivahtipelin keskimäärin. Taulukko on seurantaa varten. Tällä kaudella xG on yliarvioinut maaleja keskimäärin ${num(D.gk_bias,2)} maalia/ottelu, joten luvut on keskitetty sarjan keskitasoon. Pitkän aikavälin taso on kutistettu kohti nollaa vähäisten pelien vuoksi.</p>
+   <div class="tbl-wrap"><table><thead><tr><th class="l">Joukkue</th><th class="l">Maalivahti</th><th>Aloitukset</th><th>Osuus</th><th>Päästetyt</th><th>xG vastaan</th><th>Torjuntaylijäämä</th><th>/ottelu</th><th>Pitkän aikavälin taso</th><th>Vaihdettu kesken</th><th class="l">Viimeksi</th></tr></thead><tbody>
+   ${G.map(g => `<tr><td class="l">${esc(g.team)}</td><td class="l"><b>${esc(g.name)}</b></td><td>${g.starts}</td><td>${pct(g.share)}</td><td>${g.ga}</td><td>${num(g.xga)}</td>
+     <td style="color:${g.gsax >= 2 ? 'var(--ok)' : g.gsax <= -2 ? 'var(--crit)' : 'inherit'};font-weight:${Math.abs(g.gsax) >= 2 ? 600 : 400}">${sgn(g.gsax)}</td><td>${sgn(g.gsax_pg,2)}</td><td>${sgn(g.q,2)}</td><td>${g.pulled || ''}</td><td class="l">${fdate(g.last)}</td></tr>`).join('')}
+   </tbody></table></div></section></div>`;
+}
+
+/* ---------- Valintaloki ---------- */
+function viewLog(){
+  const P = PICKS.slice().sort((a,b) => (b.date||'').localeCompare(a.date||'') || (a.home||'').localeCompare(b.home||''));
+  const done = P.filter(p => p.result === 'win' || p.result === 'loss');
+  const pl = done.reduce((s,p) => s + (p.result === 'win' ? p.odds - 1 : -1), 0);
+  const exp = P.filter(p => p.pick).reduce((s,p) => s + (p.ev || 0), 0);
+  let body;
+  if (dbState === 'loading') body = '<div class="empty">Valintaloki latautuu…</div>';
+  else if (dbState !== 'ok') body = '<div class="empty">Valintaloki ei ole käytettävissä tässä näkymässä. Avaa sivu kirjautuneena claude.ai:ssa.</div>';
+  else if (!P.length) body = '<div class="empty">Lokissa ei ole vielä valintoja. Claude kirjaa jokaisen kierroksen valinnat tähän ennen ottelun alkua.</div>';
+  else body = `<div class="pl"><div><b>${P.filter(p=>p.pick).length}</b><span>valintaa kirjattu</span></div><div><b>${done.filter(p=>p.result==='win').length}/${done.length}</b><span>osui ratkenneista</span></div><div><b>${sgn(pl,2)}</b><span>yksikköä (1 per valinta)</span></div><div><b>${sgn(exp,2)}</b><span>mallin odottama tuotto</span></div></div>
+   <div class="tbl-wrap"><table><thead><tr><th class="l">Päivä</th><th class="l">Ottelu</th><th class="l">Valinta</th><th>Kerroin</th><th>Malli</th><th>Markkina</th><th>Odotusarvo</th><th class="l">Malliversio</th><th class="l">Tulos</th><th>+/−</th></tr></thead><tbody>
+   ${P.map(p => { const r = p.result === 'win' ? 'win' : p.result === 'loss' ? 'loss' : 'open';
+     return `<tr><td class="l">${fdate(p.date)}</td><td class="l">${esc(p.home)} – ${esc(p.away)}${p.score ? `<span class="sub">${esc(p.score)}</span>` : ''}</td><td class="l">${p.pick ? `<b>${esc(p.pickLabel)}</b>` : '<span style="color:var(--muted)">ei valintaa</span>'}</td><td>${p.odds ? num(p.odds,2) : '–'}</td><td>${pct(p.p_model)}</td><td>${pct(p.p_market)}</td><td>${p.ev != null ? sgn(p.ev*100,0) + ' %' : '–'}</td><td class="l">${esc(p.model || '')}</td>
+       <td class="l ${r}">${r === 'win' ? 'osui' : r === 'loss' ? 'ei osunut' : 'avoin'}</td><td class="${r}">${r === 'win' ? '+' + num(p.odds - 1, 2) : r === 'loss' ? '−1,00' : ''}</td></tr>`; }).join('')}
+   </tbody></table></div>`;
+  $('#view').innerHTML = `<div class="stack"><section class="panel"><div class="sec-h"><h2>Ennakkorekisteröidyt valinnat</h2><span class="note">Tutkimusasetelma, ei pelisuositus</span></div>
+   <p class="lead">Jokainen valinta kirjataan ennen ottelun alkua ennakkokertoimineen, eikä sitä muuteta jälkikäteen. Valinta on se 60 minuutin lopputulos, jonka odotusarvo on mallin mukaan suurin (kun se on positiivinen). Tuloksesta voi päätellä jotain vasta, kun valintoja on kertynyt satoja.</p>${body}</section></div>`;
+}
+
+/* ---------- Ilmiöt ja tekijät ---------- */
+function bars(groups, series, opts){
+  const W = 520, H = 230, P = {l:40, r:10, t:12, b:34}; const mx = opts.max || Math.max(...series.flatMap(s => s.vals))*1.12, mn = opts.min || 0;
+  const gw = (W - P.l - P.r)/groups.length, bw = gw*.78/series.length, Y = v => H - P.b - (v - mn)/(mx - mn)*(H - P.t - P.b); let g = '';
+  (opts.ticks || [0, mx/2, mx]).forEach(v => g += `<line class="gl" x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${P.l-6}" y="${Y(v)+4}" text-anchor="end">${opts.fmt(v)}</text>`);
+  groups.forEach((lab, i) => { series.forEach((s, j) => { const v = s.vals[i], x = P.l + i*gw + gw*.11 + j*bw, y0 = Y(Math.max(0, mn)), y = Y(v);
+    g += `<rect x="${x}" y="${Math.min(y,y0)}" width="${bw-2}" height="${Math.abs(y0-y)}" rx="2" fill="${s.color}" data-tip="${esc(lab)} · ${esc(s.name)}: ${opts.fmt(v)}"/>`; });
+    g += `<text class="ax" x="${P.l + i*gw + gw/2}" y="${H-P.b+15}" text-anchor="middle">${esc(lab)}</text>`; });
+  if (opts.xlab) g += `<text class="ax" x="${(W+P.l)/2}" y="${H-4}" text-anchor="middle">${esc(opts.xlab)}</text>`;
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}">${g}</svg><div class="legend" style="margin-top:6px">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div></div>`;
+}
+const PH = D.phen;
+const FIND = [
+ {lv:'ok', st:'Vahva näyttö', t:'60 minuutin jälkeen tasan päättyy selvästi useampi peli kuin maalimalli ennustaa', num: pct(PH.ties.obs_tie,1), numL:'tasan, malli ' + pct(PH.ties.exp_tie,1),
+  body:`<p>Toteuma ${pct(PH.ties.obs_tie)} vs. riippumattomien Poisson-maalien ${pct(PH.ties.exp_tie)} (z ≈ ${num(PH.ties.z,0)}). Yhden maalin voittoja on vähemmän ja 3–4 maalin voittoja enemmän: tasatilanteessa ei oteta riskejä, ja tappiolla oleva joukkue ottaa maalivahdin pois.</p>`,
+  chart: () => bars(PH.ties.dist.map(r => (r.gd > 0 ? '+' : '') + r.gd), [{name:'Toteuma', color:'var(--accent)', vals:PH.ties.dist.map(r => r.obs)}, {name:'Poisson-malli', color:'var(--c-exp)', vals:PH.ties.dist.map(r => r.exp)}], {fmt: v => Math.round(v*100) + ' %', ticks:[0,.1,.2], max:.26, xlab:'Maaliero 60 min jälkeen'})},
+ {lv:'ok', st:'Vahva näyttö', t:'Voittolaukauskilpailu on arpa, jatkoaika ei', num: pct(PH.ot.SO.home_win,1), numL:'kotijoukkue voittaa VL:n',
+  body:`<p>Jatkoajalla tasoero ratkaisee (V2-mallissa kerroin ${num(D.ot_model.coef[1],2)} odotettua maalieroa kohti, p &lt; 0,001), voittolaukauksissa ei. ${pct(D.ot_model.p_ja)} tasapeleistä ratkeaa jatkoajalla.</p>`,
+  chart: () => bars(['Varsinainen aika','Jatkoaika','Voittolaukaukset'], [{name:'Vaikutus / 100 Elo-pistettä', color:'var(--accent)', vals:[PH.ot.REG_coef_per100elo, PH.ot.OT.coef_per100elo, PH.ot.SO.coef_per100elo]}], {fmt: v => num(v,2), ticks:[0,.2,.4,.6], max:.62})},
+ {lv:'ok', st:'Vahva näyttö', t:'xG kertoo joukkueen tasosta enemmän kuin maalit, viimeistelyonni ei pysy', num:'r ' + num(PH.xg.x1_to_g2,2), numL:'xG → kevään maaliosuus',
+  body:`<p>Syksyn xG-osuus ennustaa kevään maaliosuutta paremmin (r = ${num(PH.xg.x1_to_g2,2)}) kuin syksyn maaliosuus (r = ${num(PH.xg.g1_to_g2,2)}). Viimeistelyn pysyvyys r = ${num(PH.xg.finishing_persist[0],2)}.</p>`,
+  chart: () => bars(['Maalit → maalit','xG → maalit','Viimeistely','Torjunta'], [{name:'Korrelaatio syksy → kevät', color:'var(--accent)', vals:[PH.xg.g1_to_g2, PH.xg.x1_to_g2, PH.xg.finishing_persist[0], PH.xg.saving_persist[0]]}], {fmt: v => num(v,2), ticks:[0,.25,.5,.75], max:.8})},
+ {lv:'warn', st:'Merkitsevä, ei ennustearvoa', t:'Toisen peräkkäisen illan joukkue häviää maalieroa noin 0,3 maalia', num: sgn(PH.rest.coef.b2b_a,2), numL:'kotijoukkueelle, kun vieras pelasi eilen',
+  body:`<p>Ilmiö toistuu jaksoilla 2018–21 ja 2022–27, mutta V2-mallissa väsymystekijä heikensi otoksen ulkopuolista ennustetta. Ilmiö on todellinen mutta liian pieni suhteessa satunnaisuuteen.</p>`,
+  chart: () => { const T = PH.rest.table, g = (h,a) => (T.find(r => r.hc.startsWith(h) && r.ac.startsWith(a)) || {}).res_gd || 0;
+    return bars(['Koti eilen','Molemmat levänneet','Molemmat eilen','Vieras eilen'], [{name:'Kotijoukkueen maaliero yli mallin', color:'var(--accent)', vals:[g('1','2'), g('3','3'), g('1','1'), g('2','1')]}], {fmt: v => sgn(v,2), min:-.8, max:.6, ticks:[-.6,-.3,0,.3,.6]}); }},
+ {lv:'info', st:'Ei muutosta', t:'Kotietu noin 55 %, ei kadonnut tyhjien katsomoiden kaudella', num: pct(PH.home.overall_hw,1), numL:'kotijoukkue voittaa',
+  body:`<p>Kausi 2020–21 ${pct(PH.home.covid_2021.hw_2021,1)} vs. muut ${pct(PH.home.covid_2021.hw_other,1)} (p = ${num(PH.home.covid_2021.p,2)}).</p>`,
+  chart: () => bars(PH.home.by_season.map(s => String(s.season).slice(2)), [{name:'Kotivoitto-%', color:'var(--accent)', vals:PH.home.by_season.map(s => s.home_win)}], {fmt: v => Math.round(v*100) + ' %', min:.4, max:.62, ticks:[.4,.5,.6]})},
+];
+function viewPhen(){
+  const F = D.factors, col = {'paransi':'ok','paransi hieman':'ok','ei parantanut':'info','heikensi':'warn','ei saatavilla':'info'};
+  $('#view').innerHTML = `<div class="stack">
+   <section class="panel"><div class="sec-h"><h2>Mitä mallilisäykset tekivät</h2><span class="note">Walk-forward 2021–22…2026–27, ero log lossissa (negatiivinen = parempi), 95 % bootstrap-luottamusväli</span></div>
+    <div class="tbl-wrap"><table><thead><tr><th class="l">Tekijä</th><th class="l">Tulos</th><th>Ero</th><th>95 % lv</th><th class="l">Selitys</th></tr></thead><tbody>
+    ${F.map(f => `<tr><td class="l"><b>${esc(f.f)}</b></td><td class="l"><span class="st ${col[f.res] || 'info'}">${esc(f.res)}</span></td><td>${f.d == null ? '–' : sgn(f.d,4)}</td><td>${f.lo == null ? '–' : num(f.lo,4) + '…' + num(f.hi,4)}</td><td class="l" style="white-space:normal;min-width:260px;color:var(--ink2)">${esc(f.note)}</td></tr>`).join('')}
+    </tbody></table></div></section>
+   <section class="panel"><div class="sec-h"><h2>Tilastolliset ilmiöt</h2><span class="note">Liigan runkosarja 2015–2027</span></div>
+    ${FIND.map((f,i) => `<details class="f ${f.lv}" ${i===0?'open':''}><summary><span class="bar"></span><div><div class="t">${esc(f.t)}</div><div class="meta"><span class="st ${f.lv}">${f.st}</span></div></div><div class="num">${f.num}<small>${esc(f.numL)}</small></div><span class="chev"></span></summary><div class="fb"><div class="txt">${f.body}</div><div class="ch">${f.chart()}</div></div></details>`).join('')}
+   </section></div>`;
+}
+
+/* ---------- Malli ---------- */
+function calChart(){
+  const W = 360, H = 300, Pd = {l:44, r:12, t:12, b:38}, X = v => Pd.l + v/.8*(W - Pd.l - Pd.r), Y = v => H - Pd.b - v/.8*(H - Pd.t - Pd.b);
+  let g = `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(.8)}" y2="${Y(.8)}" stroke="var(--line2)" stroke-dasharray="4 4"/>`;
+  [0,.2,.4,.6,.8].forEach(v => g += `<text class="ax" x="${X(v)}" y="${H-Pd.b+15}" text-anchor="middle">${v*100} %</text><text class="ax" x="${Pd.l-6}" y="${Y(v)+4}" text-anchor="end">${v*100} %</text><line class="gl" x1="${Pd.l}" x2="${W-Pd.r}" y1="${Y(v)}" y2="${Y(v)}"/>`);
+  const col = {H:'var(--c-h)', T:'var(--c-t)', A:'var(--c-a)'}, nm = {H:'Kotivoitto 60 min', T:'Tasan', A:'Vierasvoitto 60 min'};
+  D.calibration.forEach(c => { g += `<polyline fill="none" stroke="${col[c.cls]}" stroke-width="2" points="${c.rows.map(r => X(r[0])+','+Y(r[1])).join(' ')}"/>`;
+    c.rows.forEach(r => g += `<circle cx="${X(r[0])}" cy="${Y(r[1])}" r="4" fill="${col[c.cls]}" data-tip="${nm[c.cls]}: ennuste ${pct(r[0])}, toteuma ${pct(r[1])} (${r[2]} ottelua)"/>`); });
+  g += `<text class="ax" x="${(W+Pd.l)/2}" y="${H-4}" text-anchor="middle">Ennustettu todennäköisyys</text>`;
+  return `<div class="chart" style="max-width:420px"><svg viewBox="0 0 ${W} ${H}">${g}</svg><div class="legend" style="margin-top:6px">${Object.keys(nm).map(k => `<span><i style="background:${col[k]}"></i>${nm[k]}</span>`).join('')}</div></div>`;
+}
+function viewModel(){
+  const E = D.evaluation, rows = [['base','Pohjataso (historialliset osuudet)'],['old','Historiamalli (Elo + xG-hybridi, 4 kautta)'],['v1','Kauden malli V1 (vain tämä kausi)'],['v2','V2: kausi + kokoonpano + JA/VL-malli']];
+  $('#view').innerHTML = `<div class="stack">
+   <section class="panel"><div class="sec-h"><h2>Mallien vertailu samoilla otteluilla</h2><span class="note">Testikaudet 2024–25…2026–27, ${E.v2.n} ottelua, walk-forward</span></div>
+    <div class="tbl-wrap"><table><thead><tr><th class="l">Malli</th><th>Log loss</th><th>RPS</th><th>Todennäköisin osui</th></tr></thead><tbody>
+    ${rows.map(([k,n]) => `<tr><td class="l">${k==='v2'?'<b>'+n+'</b>':n}</td><td>${num(E[k].logloss,4)}</td><td>${num(E[k].rps,4)}</td><td>${pct(E[k].acc,1)}</td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="lead" style="margin-top:12px">Log loss mittaa todennäköisyyksien laatua (pienempi parempi). V2 on paras kaikilla mittareilla. Liigassa satunnaisuuden osuus on silti suuri, joten paraskin malli osuu todennäköisimpään lopputulokseen alle puolessa otteluista.</p></section>
+   <div class="g2"><section class="panel"><div class="sec-h"><h2>Kalibraatio</h2><span class="note">V2, testikaudet</span></div>${calChart()}</section>
+   <section class="panel prose"><div class="sec-h"><h2>Miten V2 toimii</h2></div><ul>
+    <li><b>Voimaluvut:</b> Poisson-malli, jossa hyökkäys ja puolustus joukkueittain. Tavoitteena 50 % maalit ja 50 % xG, sovitus viikoittain. Edellinen kausi on mukana painolla (10/(10+n))², missä n on kauden pelattuja otteluita. Nyt paino on ${num(D.prior_weight_now,2)}, eli malli nojaa käytännössä tähän kauteen.</li>
+    <li><b>Kokoonpano:</b> ottelun pelaajien aiemmat pisteet/ottelu verrattuna joukkueen kauden keskiarvoon. Tulevissa otteluissa oletetaan normaali kokoonpano, kunnes kokoonpano julkaistaan.</li>
+    <li><b>Kalibrointi:</b> ordered logit, kertoimet maaliero ${num(D.coefs.gd,2)} ja kokoonpano ${num(D.coefs.lin,2)}.</li>
+    <li><b>Jatkoaika/VL:</b> ${pct(D.ot_model.p_ja)} tasapeleistä ratkeaa jatkoajalla tasoeron mukaan, loput voittolaukauksilla 50/50.</li>
+    <li><b>Testattu, mutta ei mukana:</b> maalivahti, erikoistilanteet, jäähyt, väsymys, matkat, sarjatilanteen paine, tyhjien maalien poisto, kauden sisäinen aikapaino. Ks. Ilmiöt ja tekijät.</li>
+    <li><b>Markkina:</b> Veikkauksen ennakkokertoimet tuleville peleille. Historialliset kertoimet eivät ole saatavilla, joten markkinatesti tehdään valintalokilla.</li></ul></section></div></div>`;
+}
+
+/* ---------- Live: ottelun aikainen malli ---------- */
+const LV = D.live, LP = LV.params;
+const ltb = u => { for (let i = 0; i < 7; i++) if (u < LP.tb_units[i]) return i; return 6; };
+const lg = (d, u) => LP.G[(Math.max(-3, Math.min(3, d)) + 3) * 7 + ltb(u)];
+function ldp(rh, ra, u0, d0, pen){ // pen: {pp:'h'|'a', rem:sek} tai null
+  let p = new Float64Array(41); p[d0 + 20] = 1; let eh = 0, ea = 0;
+  for (let u = u0; u < 360; u++) {
+    const on = pen && pen.rem > (u - u0) * 10, mh = on ? (pen.pp === 'h' ? 1 : -1) : 0;
+    const Mh = mh > 0 ? LP.M.PP : mh < 0 ? LP.M.SH : 1, Ma = mh < 0 ? LP.M.PP : mh > 0 ? LP.M.SH : 1;
+    const q = new Float64Array(41);
+    for (let i = 1; i < 40; i++) { if (p[i] < 1e-13) continue; const d = i - 20;
+      const gh = rh / 6 * lg(d, u) * Mh, ga = ra / 6 * lg(-d, u) * Ma;
+      eh += p[i] * gh; ea += p[i] * ga; q[i] += p[i] * (1 - gh - ga); q[i+1] += p[i] * gh; q[i-1] += p[i] * ga; }
+    p = q; }
+  return {p, eh, ea};
+}
+const KAP = {};
+function lpredict(g, s){
+  const key = g.lh + '/' + g.la;
+  if (!KAP[key]) { const r = ldp(g.lh / 60, g.la / 60, 0, 0, null); KAP[key] = [g.lh / r.eh, g.la / r.ea]; }
+  const [kh, ka] = KAP[key], u0 = Math.min(360, Math.max(0, Math.floor(s.sec / 10)));
+  const r = ldp(kh * g.lh / 60, ka * g.la / 60, u0, s.hg - s.ag, s.pen);
+  let H = 0, A = 0; for (let i = 0; i < 41; i++) { if (i > 20) H += r.p[i]; if (i < 20) A += r.p[i]; }
+  const T = Math.max(0, 1 - H - A), c = LV.ot.coef, pOT = LV.ot.p_ja / (1 + Math.exp(-(c[0] + c[1] * (g.lh - g.la)))) + (1 - LV.ot.p_ja) * .5;
+  return {H, T, A, fin: H + T * pOT, rem: r.eh + r.ea, eh: r.eh, ea: r.ea};
+}
+const LS = LV.games.map(g => ({sec: g.sec, hg: g.hg, ag: g.ag, pen: g.pen ? {pp: g.pen[0], rem: g.pen[1]} : null, odds: g.odds.slice()}));
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+const pmmss = t => { const m = String(t).trim().match(/^(\d{1,2})(?::(\d{1,2}))?$/); return m ? Math.min(3600, (+m[1]) * 60 + (+(m[2] || 0))) : null; };
+function liveRes(i){
+  const g = LV.games[i], s = LS[i], r = lpredict(g, s), P = [r.H, r.T, r.A];
+  const lab = p => p >= .12 ? Math.round(p * 100) + ' %' : '';
+  let mk = '<p class="lv-note">Syötä kertoimet nähdäksesi vertailun markkinaan.</p>';
+  if (s.odds.every(o => o > 1)) {
+    const im = s.odds.map(o => 1 / o), sm = im.reduce((a, b) => a + b, 0), mkt = im.map(x => x / sm), ev = P.map((p, k) => p * s.odds[k] - 1);
+    mk = `<table class="lv-t"><thead><tr><th></th><th>Malli</th><th>Markkina</th><th>Ero</th><th>Odotusarvo</th></tr></thead><tbody>${['1 · ' + g.h, 'X · tasan 60 min', '2 · ' + g.a].map((n, k) => `<tr><td>${esc(n)}</td><td>${pct(P[k], 1)}</td><td>${pct(mkt[k], 1)}</td><td>${sgn((P[k] - mkt[k]) * 100, 1)} %-yks.</td><td><span class="ev ${ev[k] > 0 ? 'pos' : 'neg'}">${sgn(ev[k] * 100, 0)} %</span></td></tr>`).join('')}</tbody></table>
+      <p class="lv-note">Marginaali ${num((sm - 1) * 100, 1)} %. ${Math.max(...P.map((p, k) => Math.abs(p - mkt[k]))) > .06 ? '<b>Iso ero.</b> Tarkista ensin, että kertoimet ja tilanne ovat samalta hetkeltä ja ettei markkina reagoi tietoon jota malli ei näe (loukkaantuminen, maalivahdin vaihto, ulosajo).' : 'Malli ja markkina ovat lähellä toisiaan.'}</p>`;
+  }
+  return `<div class="pbar"><div class="h" style="width:${r.H*100}%">${lab(r.H)}</div><div class="t" style="width:${r.T*100}%">${lab(r.T)}</div><div class="a" style="width:${r.A*100}%">${lab(r.A)}</div></div>
+    <div class="lv-kv"><span><b>${pct(r.fin)}</b> ${esc(g.h)} voittaa lopulta</span><span><b>${pct(1 - r.fin)}</b> ${esc(g.a)} voittaa lopulta</span><span><b>${num(r.rem, 2)}</b> maalia odotettavissa vielä (${num(r.eh, 2)}–${num(r.ea, 2)})</span><span>Ennen ottelua: ${g.pre.map(x => Math.round(x * 100)).join(' / ')} %</span></div>${mk}`;
+}
+function viewLive(){
+  if (cur === 'live' && $('#liveRoot')) { LV.games.forEach((g, i) => { $('#lr' + i).innerHTML = liveRes(i); }); return; }
+  const E = LV.eval;
+  const row = d => `<tr><th>${d > 0 ? '+' : ''}${d}</th>${[0,1,2,3,4,5,6].map(t => { const v = LP.G[(d + 3) * 7 + t]; return `<td style="background:color-mix(in srgb, ${v >= 1 ? 'var(--c-h)' : 'var(--c-a)'} ${Math.min(60, Math.abs(Math.log(v)) * 45)}%, transparent)">${num(v, 2)}</td>`; }).join('')}</tr>`;
+  $('#view').innerHTML = `<div class="stack" id="liveRoot">
+   <section class="panel"><div class="sec-h"><h2>Käynnissä olevat ottelut</h2><span class="note">Tilanne ${esc(LV.asof)} · päivitä aika, maalit, ylivoima ja kertoimet niin malli laskee uudelleen</span></div>
+   ${LV.games.map((g, i) => { const s = LS[i]; return `<div class="lv">
+     <div class="lv-h"><b>${esc(g.h)} – ${esc(g.a)}</b><small>xG ottelussa ${num(g.xg[0], 2)}–${num(g.xg[1], 2)} · ennakko-odotus ${num(g.lh, 2)}–${num(g.la, 2)} maalia</small></div>
+     <div class="lv-in" data-i="${i}">
+       <label>Peliaika<input data-k="t" value="${mmss(s.sec)}" inputmode="numeric" aria-label="Peliaika mm:ss"></label>
+       <label>${esc(g.h)}<input data-k="hg" type="number" min="0" value="${s.hg}"></label>
+       <label>${esc(g.a)}<input data-k="ag" type="number" min="0" value="${s.ag}"></label>
+       <label>Ylivoima<select data-k="pp"><option value="">Tasakentin</option><option value="h" ${s.pen?.pp === 'h' ? 'selected' : ''}>${esc(g.h)}</option><option value="a" ${s.pen?.pp === 'a' ? 'selected' : ''}>${esc(g.a)}</option></select></label>
+       <label>YV jäljellä (s)<input data-k="rem" type="number" min="0" max="300" value="${s.pen ? s.pen.rem : 120}"></label>
+       <label>1<input data-k="o0" type="number" step="0.01" value="${s.odds[0]}"></label>
+       <label>X<input data-k="o1" type="number" step="0.01" value="${s.odds[1]}"></label>
+       <label>2<input data-k="o2" type="number" step="0.01" value="${s.odds[2]}"></label>
+     </div><div class="lv-r" id="lr${i}">${liveRes(i)}</div></div>`; }).join('')}
+   <p class="lv-note">Kertoimet luettu liiga.fi:n otteluraportin vedonlyöntikentästä. Ne eivät aina päivity samaan tahtiin kuin Veikkauksen live-kohde (esim. erätauolla), joten tarkista ne Veikkauksesta ennen vertailua.</p></section>
+   <div class="g2"><section class="panel"><div class="sec-h"><h2>Testitulos</h2><span class="note">Log loss 60 min 1X2, ${LV.n_test} ottelua 2024–27, koulutus ${LV.n_train} ottelua 2021–24</span></div>
+     <table class="lv-t"><thead><tr><th>Peliaika</th><th>Vakiotahti</th><th>Live-malli</th><th>Ero</th></tr></thead><tbody>${Object.entries(E).map(([m, v]) => `<tr><td>${m.replace('.', ',')} min</td><td>${num(v.naive, 4)}</td><td>${num(v.full, 4)}</td><td>${sgn(v.full - v.naive, 4)}</td></tr>`).join('')}</tbody></table>
+     <p class="lv-note">Vakiotahti = sama ennakkovoima, maalit tasaisella tahdilla loppuun. Live-malli on parempi joka tarkistuspisteessä; suurin hyöty tulee viimeisillä minuuteilla (tyhjä maali, kuuden kenttäpelaajan hyökkäys).</p></section>
+   <section class="panel"><div class="sec-h"><h2>Maalitahti tilanteen mukaan</h2><span class="note">Kerroin joukkueen omaan maalitahtiin</span></div>
+     <table class="lv-t lv-heat"><thead><tr><th>Ero</th><th>0–20</th><th>20–40</th><th>40–50</th><th>50–55</th><th>55–57</th><th>57–58,5</th><th>58,5–60</th></tr></thead><tbody>${[3,2,1,0,-1,-2,-3].map(row).join('')}</tbody></table>
+     <p class="lv-note">Johtaja +1 viimeisellä 1,5 minuutilla: ×${num(LP.G[4*7+6], 1)} (tyhjä maali). Ylivoima ×${num(LP.M.PP, 2)}, alivoima ×${num(LP.M.SH, 2)}. Rivi = maaliero oman joukkueen näkökulmasta.</p></section></div>
+   <section class="panel prose"><div class="sec-h"><h2>Miten live-malli toimii</h2></div><ul>
+    <li><b>Lähtötaso:</b> V2-mallin ottelua edeltävä odotettu maalimäärä kummallekin joukkueelle, skaalattuna niin että ottelun alusta odotettu maalimäärä täsmää.</li>
+    <li><b>Tilakertoimet:</b> maalitahti 10 sekunnin välein riippuu maalierosta, peliajasta ja ylivoimasta. Kertoimet on estimoitu 6 kauden liiga.fi-maali- ja jäähytapahtumista.</li>
+    <li><b>Laskenta:</b> maalieron jakauma lasketaan eteenpäin loppuun asti → 1X2 60 minuutissa. Tasapelistä jatkoaika/voittolaukaukset V2:n JA/VL-mallilla.</li>
+    <li><b>Ei mukana:</b> ottelun sisäinen xG, maalivahdin vaihto, loukkaantumiset, 5 min jäähyn jatkuminen maalin jälkeen. Tasapelien osuus on Poisson-rakenteen takia hieman aliarvioitu ennen ottelua.</li></ul></section></div>`;
+  document.querySelectorAll('.lv-in').forEach(el => el.addEventListener('input', e => {
+    const i = +el.dataset.i, s = LS[i], k = e.target.dataset.k, v = e.target.value;
+    if (k === 't') { const x = pmmss(v); if (x == null) return; s.sec = x; }
+    else if (k === 'hg' || k === 'ag') s[k] = Math.max(0, parseInt(v) || 0);
+    else if (k === 'pp' || k === 'rem') { const pp = el.querySelector('[data-k=pp]').value, rem = +el.querySelector('[data-k=rem]').value || 0; s.pen = pp ? {pp, rem} : null; }
+    else if (k[0] === 'o') s.odds[+k[1]] = parseFloat(String(v).replace(',', '.')) || 0;
+    $('#lr' + i).innerHTML = liveRes(i);
+  }));
+}
+function liveCtx(){ return 'LIVE-OTTELUT (' + LV.asof + ', käyttäjän syöttämä tilanne):\n' + LV.games.map((g, i) => { const s = LS[i], r = lpredict(g, s);
+  return `${g.h}-${g.a} ${mmss(s.sec)} ${s.hg}-${s.ag}${s.pen ? ' YV ' + (s.pen.pp === 'h' ? g.h : g.a) + ' ' + s.pen.rem + ' s' : ''}: malli 1/X/2 ${pct(r.H)}/${pct(r.T)}/${pct(r.A)}, lopullinen ${g.h} ${pct(r.fin)}, jäljellä ${num(r.rem, 2)} maalia, kertoimet ${s.odds.join('/')}, xG ${g.xg.join('-')}`; }).join('\n') + '\nLive-malli: V2-lähtötaso × maaliero/aika/ylivoima-kertoimet (testattu 1107 ottelulla, parempi kuin vakiotahti joka tarkistuspisteessä).'; }
+
+/* ---------- Claude ---------- */
+let sample = null, hist = [], ctrl = null; const aiBody = $('#aiBody');
+function ctxText(){
+  const sim = D.sim.slice().sort((a,b) => a.exp_rank - b.exp_rank).map(s => `${s.team}: ${s.pts_now} p/${s.gp}, odotus ${Math.round(s.exp_pts)}, top4 ${pct(s.p_top4)}, pudotuspelit ${pct(s.p_top12)}, karsinta ${pct(s.p_releg_series)}, putoaminen ${pct(s.p_last)}`).join('\n');
+  const up = D.upcoming.slice(0, 30).map(g => `${g.date} ${g.home}-${g.away}: koti60 ${pct(g.pH)}, tasan ${pct(g.pT)}, vieras60 ${pct(g.pA)}, koti voittaa ${pct(g.p_home_final)}${g.mkt ? `, markkina ${g.mkt.map(x=>pct(x)).join('/')}, kertoimet ${g.odds.join('/')}` : ''}`).join('\n');
+  const tm = D.teams.map(t => `${t.team}: ${t.pos}., ${t.pts} p, maalit ${t.gf}-${t.ga}, xG ${t.xgf}-${t.xga}, YV ${pct(t.pp)}, AV ${pct(t.pk)}, kokoonpano viim. ${t.last_lin_dev}, vire ${t.form}`).join('\n');
+  const gk = D.goalies.filter(g => g.starts >= 3).map(g => `${g.name} (${g.team}): ${g.starts} aloitusta, torjuntaylijäämä ${g.gsax}`).join('\n');
+  const al = D.alerts.map(a => `[${a.cat}] ${a.title}: ${a.text}`).join('\n');
+  const pk = PICKS.map(p => `${p.date} ${p.home}-${p.away}: ${p.pick ? p.pickLabel + ' @' + p.odds : 'ei valintaa'}, tulos ${p.result || 'avoin'}`).join('\n');
+  const fa = D.factors.map(f => `${f.f}: ${f.res}`).join('\n');
+  return liveCtx() + `\n\nTAULUKKO JA SIMULAATIO (${D.asof}):\n${sim}\n\nOTTELUT:\n${up}\n\nJOUKKUEET:\n${tm}\n\nMAALIVAHDIT:\n${gk}\n\nHUOMIOT:\n${al}\n\nVALINTALOKI:\n${pk}\n\nTEKIJÄTESTIT:\n${fa}\n\nMALLIT (log loss testikaudet): ${Object.entries(D.evaluation).map(([k,v]) => k + ' ' + v.logloss).join(', ')}`;
+}
+function hello(){ aiBody.innerHTML = `<div class="ai-hello"><h3>Mitä haluat tietää?</h3><p>Vastaan mallin, simulaation, joukkue- ja maalivahtidatan sekä valintalokin pohjalta. Kyse on tilastollisesta tutkimuksesta, ei pelivinkeistä.</p>
+  <div class="ai-sugg">${['Missä live-ottelussa malli ja kertoimet poikkeavat eniten ja mikä voisi selittää eron?','Missä otteluissa malli ja markkina ovat eniten eri mieltä ja miksi?','Mitkä joukkueet ovat voittaneet enemmän kuin pelinsä taso antaa olettaa?','Miksi maalivahti ei parantanut mallia?','Miten valintalokin tuloksia pitäisi tulkita?'].map(q => `<button type="button">${esc(q)}</button>`).join('')}</div></div>`;
+  aiBody.querySelectorAll('.ai-sugg button').forEach(b => b.onclick = () => ask(b.textContent)); }
+async function ask(q){ q = q.trim(); if (!q || !sample) return; if (!hist.length) aiBody.innerHTML = '';
+  const u = document.createElement('div'); u.className = 'm-u'; u.textContent = q; aiBody.appendChild(u);
+  const a = document.createElement('div'); a.className = 'm-a'; a.textContent = 'Mietin…'; aiBody.appendChild(a); aiBody.scrollTop = aiBody.scrollHeight;
+  hist.push({role:'user', content:q});
+  const sys = `Olet Liiga Manager -työkalun tilastoanalyytikko. Vastaa suomeksi, tiiviisti. Käytä alla olevaa dataa; jos jotain ei ole datassa, sano se. Painota epävarmuutta. Älä anna panostus- tai vedonlyöntisuosituksia; kertoimia käsitellään vain tutkimuksen näkökulmasta. Ei markdown-otsikoita.\n\n${ctxText()}`;
+  const msgs = [{role:'user', content: sys + '\n\nKYSYMYS: ' + hist[0].content}, ...hist.slice(1)];
+  ctrl = new AbortController(); $('#aiSend').disabled = true;
+  try { const r = await sample(msgs, {onText: ({text}) => { a.textContent = text; aiBody.scrollTop = aiBody.scrollHeight; }, signal: ctrl.signal, cache: false}); a.textContent = r.text; hist.push({role:'assistant', content:r.text}); }
+  catch(e) { hist.pop(); a.textContent = e && e.code === 'rate_limited' ? 'Liikaa kysymyksiä hetkessä. Kokeile hetken päästä uudelleen.' : e && e.code === 'not_granted' ? 'Clauden käyttöä ei sallittu tällä sivulla.' : 'Vastausta ei saatu.'; }
+  $('#aiSend').disabled = false; }
+$('#aiFab').onclick = () => { $('#ai').hidden = false; $('#aiFab').hidden = true; if (!hist.length) hello(); $('#aiText').focus(); };
+$('#aiClose').onclick = () => { $('#ai').hidden = true; $('#aiFab').hidden = false; };
+$('#aiNew').onclick = () => { if (ctrl) ctrl.abort(); hist = []; hello(); };
+$('#aiSend').onclick = () => { const t = $('#aiText'); const q = t.value; t.value = ''; ask(q); };
+$('#aiText').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#aiSend').click(); } });
+(async () => { try { sample = await window.claude?.use?.('sample'); } catch(e) { sample = null; } if (sample) $('#aiFab').hidden = false; })();
+route();
+</script>
