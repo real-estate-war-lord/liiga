@@ -9,7 +9,9 @@ Santerin tutkimuksellinen Liiga-ennusteprojekti. Kirjoita suomeksi ja lyhyesti. 
 - Markkinavertailu tehdään ennakkorekisteröinnillä tulevista peleistä. Historiallisia kertoimia ei ole.
 
 ## Työtapa
-- `docs/index.html` on rakennettu tiedosto. Muokkaa `site/template.html` tai `data/latest.json` ja aja `python3 tools/build_site.py`.
+- `docs/index.html` ja `data/latest.json` ovat rakennettuja tiedostoja. Muokkaa `site/template.html` tai `model/liiga.py`.
+- Testiajo ilman verkkoa: `python3 model/liiga.py --games <tallennettu ottelusyöte> --no-stats`. liiga.fi ei aukea Clauden pilviympäristöstä, mutta GitHub Actionsista aukeaa.
+- `data/picks.json` on ennakkorekisteröinti: olemassa olevia rivejä ei saa muuttaa, paitsi tuloksen kuittaus.
 - Tarkista sivu selaimessa (myös 390 px leveydellä) ennen commitia. Sivua käytetään pääosin puhelimella.
 - `data/latest.json`-skeeman muutos vaatii vastaavan muutoksen templaten JS:ään samassa commitissa.
 
@@ -20,6 +22,8 @@ Santerin tutkimuksellinen Liiga-ennusteprojekti. Kirjoita suomeksi ja lyhyesti. 
 - Sivupalkin kohdat ryhmitellään väliotsikoilla.
 
 ## Tila
-- Sivu ja viimeisin data (24.11.2026) on tuotu Liiga Manager -artifactista.
-- Mallin koodi ei ole vielä repossa, ks. `model/README.md`.
+- Sivu ja tutkimusosiot (evaluation, calibration, factors, phen, live.params) on tuotu Liiga Manager -artifactista 24.11.2026. Putki ei laske niitä uudelleen, vaan säilyttää ne.
+- `model/liiga.py` on kirjoitettu uudelleen 28.11.2026, koska alkuperäistä koodia ei ollut tallessa. Ennustekerroksen kertoimet ovat V2:n. Voimalukujen sovitus on kalibroitu V2:n lukuihin (RMSE 0,004), ei kopio.
+- Kokoonpanon vahvuus lasketaan, mutta sitä ei käytetä ottelukohtaisena tekijänä tulevissa otteluissa (kokoonpano ei ole tiedossa etukäteen).
+- Julkaisu: workflow kopioi `docs/`-kansion `gh-pages`-haaraan. Älä puske `gh-pages`-haaraan käsin.
 - GitHub Pages -sivulla kuittaukset tallentuvat selaimen muistiin ja valintaloki luetaan kentästä `picks`. Claude-avustaja toimii vain Claude-artifactissa.

@@ -1,0 +1,46 @@
+name: update
+# Päivittää mallin ja julkaisee sivun. Ajot: aamulla (edellisen illan tulokset) ja
+# iltapäivällä (päivän kertoimet ja valintaloki ennen otteluiden alkua).
+on:
+  schedule:
+    - cron: "17 4 * * *"    # n. klo 6.17–7.17 Suomen aikaa
+    - cron: "40 13 * * *"   # n. klo 15.40–16.40 Suomen aikaa
+  push:
+    branches: [main]
+    paths: ["model/**", "site/**", "tools/**", ".github/workflows/update.yml"]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: update, cancel-in-progress: false }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install --quiet numpy
+      - name: Malli
+        run: python model/liiga.py
+      - name: Sivu
+        run: python tools/build_site.py
+      - name: Tallenna data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          if git diff --cached --quiet; then echo "ei muutoksia"; else
+            git commit -m "Päivitys $(TZ=Europe/Helsinki date '+%-d.%-m.%Y klo %H.%M')"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Julkaise (gh-pages)
+        run: |
+          rm -rf /tmp/site && cp -r docs /tmp/site
+          git fetch origin gh-pages
+          git checkout -B gh-pages origin/gh-pages
+          git rm -rq . && cp -r /tmp/site/. . && git add -A
+          if git diff --cached --quiet; then echo "sivu ennallaan"; else
+            git commit -m "Julkaisu $(TZ=Europe/Helsinki date '+%-d.%-m.%Y klo %H.%M')"
+            git push origin gh-pages
+          fi

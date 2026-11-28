@@ -1,0 +1,41 @@
+{
+ "season": 2026,
+ "note": "Kauden 2025-26 runkosarjan voimaluvut (85 % maalit, 15 % xG). Lähtötaso kauden alkuun.",
+ "c": 0.9261,
+ "att": {
+  "HIFK": -0.0835,
+  "HPK": -0.1418,
+  "Ilves": 0.1101,
+  "JYP": 0.1649,
+  "Jukurit": -0.2463,
+  "K-Espoo": -0.0595,
+  "KalPa": 0.0967,
+  "KooKoo": 0.2455,
+  "Kärpät": 0.0442,
+  "Lukko": 0.0771,
+  "Pelicans": -0.2251,
+  "SaiPa": 0.1985,
+  "Sport": -0.3529,
+  "TPS": -0.1616,
+  "Tappara": 0.3161,
+  "Ässät": 0.0177
+ },
+ "def": {
+  "HIFK": -0.0552,
+  "HPK": 0.0365,
+  "Ilves": 0.1037,
+  "JYP": -0.0712,
+  "Jukurit": 0.0087,
+  "K-Espoo": 0.1041,
+  "KalPa": -0.061,
+  "KooKoo": 0.0155,
+  "Kärpät": -0.1444,
+  "Lukko": 0.0636,
+  "Pelicans": 0.0945,
+  "SaiPa": 0.0359,
+  "Sport": -0.1863,
+  "TPS": -0.032,
+  "Tappara": 0.088,
+  "Ässät": -0.0005
+ }
+}

@@ -381,7 +381,7 @@ function setSkin(s){ if (s === 'energy') document.documentElement.removeAttribut
 document.querySelectorAll('#skin button').forEach(b => b.onclick = () => setSkin(b.dataset.s));
 let sk = 'energy'; try { sk = localStorage.getItem('liiga-skin') || 'energy'; } catch(e){} setSkin(sk);
 $('#freshPill').textContent = 'Tulokset ' + fdate(D.asof) + ' asti · ' + D.n_left + ' ottelua jäljellä';
-$('#sideNote').textContent = 'Lähde: liiga.fi (ottelut, xG, kokoonpanot, maalivahdit, jäähyt) ja Veikkauksen ennakkokertoimet. Malli V2.';
+$('#sideNote').textContent = (D.built ? 'päivitetty ' + D.built.slice(0,10).split('-').reverse().map(Number).join('.') + ' klo ' + D.built.slice(11,16).replace(':','.') + ' · ' : '') + 'malli V2 · lähde liiga.fi ja Veikkauksen ennakkokertoimet';
 
 /* ---------- jaettu tila: kuittaukset ja valintaloki (db) ---------- */
 /* Claude-artifactin ulkopuolella (GitHub Pages): kuittaukset tämän selaimen muistiin, valintaloki datatiedostosta. */
