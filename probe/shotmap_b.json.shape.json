@@ -1,0 +1,27 @@
+[
+ {
+  "type": "EvenStrengthShot",
+  "shootingTeamId": 55786244,
+  "leftTeam": 55786244,
+  "rightTeam": 292293444,
+  "gameTime": 121,
+  "period": 1,
+  "shotX": 889,
+  "shotY": 43,
+  "blockerId": 61073543,
+  "shooterId": 60659010,
+  "eventType": "GOALIE_BLOCKED",
+  "ownTeamPlayersOnIce": 6,
+  "otherTeamPlayersOnIce": 6,
+  "xg": 0.016,
+  "playerStartPositions": [
+   {
+    "playerId": 61073533,
+    "x": 869,
+    "y": 208
+   },
+   "len=12"
+  ]
+ },
+ "len=87"
+]

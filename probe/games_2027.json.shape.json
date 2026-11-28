@@ -1,0 +1,173 @@
+[
+ {
+  "id": 2701274,
+  "season": 2027,
+  "start": "2026-09-01T15:30:00Z",
+  "end": "2026-09-01T12:28:08Z",
+  "homeTeam": {
+   "teamId": "292293444:jukurit",
+   "teamPlaceholder": null,
+   "teamName": "Jukurit",
+   "goals": 1,
+   "timeOut": 3500,
+   "goalEvents": [
+    {
+     "scorerPlayerId": 60860218,
+     "scorerPlayer": {
+      "playerId": 60860218,
+      "firstName": "Thomas",
+      "lastName": "Olsen"
+     },
+     "logTime": "2026-09-01T13:27:15Z",
+     "winningGoal": false,
+     "gameTime": 1271,
+     "period": 2,
+     "eventId": 88,
+     "goalTypes": [],
+     "assistantPlayerIds": [
+      60898910,
+      "len=2"
+     ],
+     "assistantPlayers": [
+      {
+       "playerId": 60898910,
+       "firstName": "Andrej",
+       "lastName": "Sustr"
+      },
+      "len=2"
+     ],
+     "plusPlayerIds": "27 10 26 92 25",
+     "minusPlayerIds": "81 7 39 11 29",
+     "homeTeamScore": 1,
+     "awayTeamScore": 1,
+     "assistsSoFarInSeason": {
+      "60456415": 1,
+      "60898910": 1
+     },
+     "goalsSoFarInSeason": 1,
+     "videoClipUrl": "https://videos.liiga.fi/videos/9ac4bfda-0b7a-47ee-aa65-ad678",
+     "videoClipPlaylistUrl": "https://videos.liiga.fi/videos/9ac4bfda-0b7a-47ee-aa65-ad678",
+     "videoThumbnailUrl": "https://videos.liiga.fi/videos/9ac4bfda-0b7a-47ee-aa65-ad678"
+    },
+    "len=1"
+   ],
+   "powerplayInstances": 2,
+   "powerplayGoals": 0,
+   "shortHandedInstances": 1,
+   "shortHandedGoals": 0,
+   "expectedGoals": 2.08,
+   "ranking": 5,
+   "gameStartDateTime": "2026-09-01T18:30:00+03:00",
+   "logos": {
+    "darkBg": "https://cdn.builder.io/api/v1/image/assets%2Ff11503eeae08475",
+    "lightBg": "https://cdn.builder.io/api/v1/image/assets%2Ff11503eeae08475",
+    "darkBgOriginal": null,
+    "lightBgOriginal": null
+   }
+  },
+  "awayTeam": {
+   "teamId": "55786244:hpk",
+   "teamPlaceholder": null,
+   "teamName": "HPK",
+   "goals": 4,
+   "timeOut": null,
+   "goalEvents": [
+    {
+     "scorerPlayerId": 61073595,
+     "scorerPlayer": {
+      "playerId": 61073595,
+      "firstName": "Chad",
+      "lastName": "Nychuk"
+     },
+     "logTime": "2026-09-01T12:41:58Z",
+     "winningGoal": false,
+     "gameTime": 344,
+     "period": 1,
+     "eventId": 35,
+     "goalTypes": [
+      "YV",
+      "len=1"
+     ],
+     "assistantPlayerIds": [
+      61073597,
+      "len=2"
+     ],
+     "assistantPlayers": [
+      {
+       "playerId": 61073597,
+       "firstName": "Brendan",
+       "lastName": "Ranford"
+      },
+      "len=2"
+     ],
+     "plusPlayerIds": null,
+     "minusPlayerIds": null,
+     "homeTeamScore": 0,
+     "awayTeamScore": 1,
+     "assistsSoFarInSeason": {
+      "33296946": 1,
+      "61073597": 1
+     },
+     "goalsSoFarInSeason": 1,
+     "videoClipUrl": "https://videos.liiga.fi/videos/51bdd992-69b6-4af6-967d-e9ef4",
+     "videoClipPlaylistUrl": "https://videos.liiga.fi/videos/51bdd992-69b6-4af6-967d-e9ef4",
+     "videoThumbnailUrl": "https://videos.liiga.fi/videos/51bdd992-69b6-4af6-967d-e9ef4"
+    },
+    "len=4"
+   ],
+   "powerplayInstances": 1,
+   "powerplayGoals": 1,
+   "shortHandedInstances": 2,
+   "shortHandedGoals": 0,
+   "expectedGoals": 1.95,
+   "ranking": 2,
+   "gameStartDateTime": "2026-09-01T18:30:00+03:00",
+   "logos": {
+    "darkBg": "https://cdn.builder.io/api/v1/image/assets%2Ff11503eeae08475",
+    "lightBg": "https://cdn.builder.io/api/v1/image/assets%2Ff11503eeae08475",
+    "darkBgOriginal": null,
+    "lightBgOriginal": null
+   }
+  },
+  "periods": [
+   {
+    "index": 1,
+    "homeTeamGoals": 0,
+    "awayTeamGoals": 1,
+    "category": "NORMAL",
+    "startTime": 0,
+    "endTime": 1200
+   },
+   "len=5"
+  ],
+  "finishedType": "ENDED_DURING_REGULAR_GAME_TIME",
+  "started": true,
+  "ended": true,
+  "gameTime": 3600,
+  "spectators": 2307,
+  "playOffPair": 0,
+  "playOffPhase": 0,
+  "playOffReqWins": 0,
+  "buyTicketsUrl": "https://www.lippu.fi/artist/jukurit/",
+  "gamblingEvent": {
+   "homeTeamOdds": 4700,
+   "awayTeamOdds": 100,
+   "tieOdds": 3300,
+   "url": "https://www.veikkaus.fi/fi/vedonlyonti/pitkaveto?t=3-1-1&koh"
+  },
+  "iceRink": {
+   "id": 111,
+   "name": "Mikkelin jäähalli",
+   "latitude": 61.6926,
+   "longitude": 27.2546,
+   "streetAddress": "Raviradantie 1",
+   "zip": "50100",
+   "city": "MIKKELI"
+  },
+  "currentPeriod": 3,
+  "stale": false,
+  "serie": "RUNKOSARJA",
+  "gameWeek": 1
+ },
+ "len=544"
+]

@@ -1,0 +1,162 @@
+[
+ {
+  "id": 1,
+  "season": 2026,
+  "start": "2025-09-09T15:30:00Z",
+  "homeTeam": {
+   "teamId": "55786244:hpk",
+   "teamPlaceholder": null,
+   "teamName": "HPK",
+   "goals": 2,
+   "timeOut": 3818,
+   "goalEvents": [
+    {
+     "scorerPlayerId": 33254027,
+     "scorerPlayer": {
+      "playerId": 33254027,
+      "firstName": "Vili",
+      "lastName": "Alitalo"
+     },
+     "logTime": "2025-09-09T15:48:40Z",
+     "winningGoal": false,
+     "gameTime": 519,
+     "period": 1,
+     "eventId": 72,
+     "goalTypes": [],
+     "assistantPlayerIds": [
+      23029644,
+      "len=2"
+     ],
+     "assistantPlayers": [
+      {
+       "playerId": 23029644,
+       "firstName": "Teemu",
+       "lastName": "Rautiainen"
+      },
+      "len=2"
+     ],
+     "plusPlayerIds": "7 8 12 19 63",
+     "minusPlayerIds": "4 7 10 86 91",
+     "homeTeamScore": 1,
+     "awayTeamScore": 0,
+     "assistsSoFarInSeason": {
+      "23029644": 1,
+      "33296946": 1
+     },
+     "goalsSoFarInSeason": 1,
+     "videoClipUrl": null,
+     "videoClipPlaylistUrl": null,
+     "videoThumbnailUrl": null
+    },
+    "len=2"
+   ],
+   "powerplayInstances": 4,
+   "powerplayGoals": 0,
+   "shortHandedInstances": 5,
+   "shortHandedGoals": 0,
+   "expectedGoals": 2.23,
+   "ranking": null,
+   "gameStartDateTime": "2025-09-09T18:30:00+03:00",
+   "logos": {
+    "darkBg": "https://cdn.builder.io/api/v1/image/assets%2Ff11503eeae08475",
+    "lightBg": "https://cdn.builder.io/api/v1/image/assets%2Ff11503eeae08475",
+    "darkBgOriginal": null,
+    "lightBgOriginal": null
+   }
+  },
+  "awayTeam": {
+   "teamId": "651304385:tps",
+   "teamPlaceholder": null,
+   "teamName": "TPS",
+   "goals": 3,
+   "timeOut": null,
+   "goalEvents": [
+    {
+     "scorerPlayerId": 31569277,
+     "scorerPlayer": {
+      "playerId": 31569277,
+      "firstName": "Joel",
+      "lastName": "Määttä"
+     },
+     "logTime": "2025-09-09T15:59:44Z",
+     "winningGoal": false,
+     "gameTime": 832,
+     "period": 1,
+     "eventId": 112,
+     "goalTypes": [
+      "YV",
+      "len=1"
+     ],
+     "assistantPlayerIds": [
+      32219869,
+      "len=2"
+     ],
+     "assistantPlayers": [
+      {
+       "playerId": 32219869,
+       "firstName": "Ruben",
+       "lastName": "Rafkin"
+      },
+      "len=2"
+     ],
+     "plusPlayerIds": null,
+     "minusPlayerIds": null,
+     "homeTeamScore": 1,
+     "awayTeamScore": 1,
+     "assistsSoFarInSeason": {
+      "31886905": 1,
+      "32219869": 1
+     },
+     "goalsSoFarInSeason": 1,
+     "videoClipUrl": null,
+     "videoClipPlaylistUrl": null,
+     "videoThumbnailUrl": null
+    },
+    "len=3"
+   ],
+   "powerplayInstances": 5,
+   "powerplayGoals": 1,
+   "shortHandedInstances": 4,
+   "shortHandedGoals": 0,
+   "expectedGoals": 4.02,
+   "ranking": null,
+   "gameStartDateTime": "2025-09-09T18:30:00+03:00",
+   "logos": {
+    "darkBg": "https://cdn.builder.io/api/v1/image/assets%2Ff11503eeae08475",
+    "lightBg": "https://cdn.builder.io/api/v1/image/assets%2Ff11503eeae08475",
+    "darkBgOriginal": null,
+    "lightBgOriginal": null
+   }
+  },
+  "periods": [
+   {
+    "index": 1,
+    "homeTeamGoals": 1,
+    "awayTeamGoals": 1,
+    "category": "NORMAL",
+    "startTime": 0,
+    "endTime": 1200
+   },
+   "len=5"
+  ],
+  "finishedType": "ENDED_DURING_WINNING_SHOT_COMPETITION",
+  "started": true,
+  "ended": true,
+  "gameTime": 3900,
+  "spectators": 2810,
+  "iceRink": {
+   "id": 31,
+   "name": "Hämeenlinnan jäähalli I",
+   "latitude": 60.9943,
+   "longitude": 24.4348,
+   "streetAddress": "Poltinahontie 11",
+   "zip": "13130",
+   "city": "HÄMEENLINNA"
+  },
+  "currentPeriod": 5,
+  "stale": false,
+  "serie": "RUNKOSARJA",
+  "gameWeek": 1
+ },
+ "len=480"
+]

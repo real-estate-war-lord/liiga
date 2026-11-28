@@ -1,0 +1,315 @@
+{
+ "game": {
+  "id": 2701274,
+  "season": 2027,
+  "start": "2026-09-01T15:30:00Z",
+  "end": "2026-09-01T12:28:08Z",
+  "homeTeam": {
+   "teamId": "292293444:jukurit",
+   "teamPlaceholder": null,
+   "teamName": "Jukurit",
+   "goals": 1,
+   "timeOut": 3500,
+   "goalEvents": [
+    {
+     "scorerPlayerId": 60860218,
+     "scorerPlayer": {
+      "playerId": 60860218,
+      "firstName": "Thomas",
+      "lastName": "Olsen"
+     },
+     "logTime": "2026-09-01T13:27:15Z",
+     "winningGoal": false,
+     "gameTime": 1271,
+     "period": 2,
+     "eventId": 88,
+     "goalTypes": [],
+     "assistantPlayerIds": [
+      60898910,
+      "len=2"
+     ],
+     "assistantPlayers": [
+      {
+       "playerId": 60898910,
+       "firstName": "Andrej",
+       "lastName": "Sustr"
+      },
+      "len=2"
+     ],
+     "plusPlayerIds": "27 10 26 92 25",
+     "minusPlayerIds": "81 7 39 11 29",
+     "homeTeamScore": 1,
+     "awayTeamScore": 1,
+     "assistsSoFarInSeason": {
+      "60456415": 1,
+      "60898910": 1
+     },
+     "goalsSoFarInSeason": 1,
+     "videoClipUrl": "https://videos.liiga.fi/videos/9ac4bfda-0b7a-47ee-aa65-ad678",
+     "videoClipPlaylistUrl": "https://videos.liiga.fi/videos/9ac4bfda-0b7a-47ee-aa65-ad678",
+     "videoThumbnailUrl": "https://videos.liiga.fi/videos/9ac4bfda-0b7a-47ee-aa65-ad678"
+    },
+    "len=1"
+   ],
+   "penaltyEvents": [
+    {
+     "playerId": 60960736,
+     "suffererPlayerId": 60960736,
+     "eventId": 27,
+     "logTime": "2026-09-01T13:40:20Z",
+     "gameTime": 303,
+     "period": 1,
+     "penaltyBegintime": 303,
+     "penaltyEndtime": 344,
+     "penaltyFaultName": "Korkea maila",
+     "penaltyFaultType": "KOR",
+     "penaltyInfo": "",
+     "penaltyMinutes": 2
+    },
+    "len=1"
+   ],
+   "goalKeeperEvents": [
+    {
+     "playerId": 0,
+     "beginTime": 3457,
+     "emptyNet": 1,
+     "endTime": 3570,
+     "eventId": 181,
+     "logTime": "2026-09-01T14:42:04Z",
+     "gameTime": 3457,
+     "period": 3
+    },
+    "len=2"
+   ],
+   "goalKeeperChanges": [],
+   "powerplayInstances": 2,
+   "powerplayGoals": 0,
+   "shortHandedInstances": 1,
+   "shortHandedGoals": 0,
+   "expectedGoals": 2.08,
+   "ranking": 5,
+   "gameStartDateTime": "2026-09-01T18:30:00+03:00",
+   "logos": {
+    "darkBg": "https://cdn.builder.io/api/v1/image/assets%2Ff11503eeae08475",
+    "lightBg": "https://cdn.builder.io/api/v1/image/assets%2Ff11503eeae08475",
+    "darkBgOriginal": null,
+    "lightBgOriginal": null
+   }
+  },
+  "awayTeam": {
+   "teamId": "55786244:hpk",
+   "teamPlaceholder": null,
+   "teamName": "HPK",
+   "goals": 4,
+   "timeOut": null,
+   "goalEvents": [
+    {
+     "scorerPlayerId": 61073595,
+     "scorerPlayer": {
+      "playerId": 61073595,
+      "firstName": "Chad",
+      "lastName": "Nychuk"
+     },
+     "logTime": "2026-09-01T12:41:58Z",
+     "winningGoal": false,
+     "gameTime": 344,
+     "period": 1,
+     "eventId": 35,
+     "goalTypes": [
+      "YV",
+      "len=1"
+     ],
+     "assistantPlayerIds": [
+      61073597,
+      "len=2"
+     ],
+     "assistantPlayers": [
+      {
+       "playerId": 61073597,
+       "firstName": "Brendan",
+       "lastName": "Ranford"
+      },
+      "len=2"
+     ],
+     "plusPlayerIds": null,
+     "minusPlayerIds": null,
+     "homeTeamScore": 0,
+     "awayTeamScore": 1,
+     "assistsSoFarInSeason": {
+      "33296946": 1,
+      "61073597": 1
+     },
+     "goalsSoFarInSeason": 1,
+     "videoClipUrl": "https://videos.liiga.fi/videos/51bdd992-69b6-4af6-967d-e9ef4",
+     "videoClipPlaylistUrl": "https://videos.liiga.fi/videos/51bdd992-69b6-4af6-967d-e9ef4",
+     "videoThumbnailUrl": "https://videos.liiga.fi/videos/51bdd992-69b6-4af6-967d-e9ef4"
+    },
+    "len=4"
+   ],
+   "penaltyEvents": [
+    {
+     "playerId": 0,
+     "suffererPlayerId": 61073597,
+     "eventId": 14,
+     "logTime": "2026-09-01T13:36:13Z",
+     "gameTime": 157,
+     "period": 1,
+     "penaltyBegintime": 157,
+     "penaltyEndtime": 277,
+     "penaltyFaultName": "Liian monta pelaajaa jäällä",
+     "penaltyFaultType": "JR",
+     "penaltyInfo": "",
+     "penaltyMinutes": 2
+    },
+    "len=2"
+   ],
+   "goalKeeperEvents": [],
+   "goalKeeperChanges": [],
+   "powerplayInstances": 1,
+   "powerplayGoals": 1,
+   "shortHandedInstances": 2,
+   "shortHandedGoals": 0,
+   "expectedGoals": 1.95,
+   "ranking": 2,
+   "gameStartDateTime": "2026-09-01T18:30:00+03:00",
+   "logos": {
+    "darkBg": "https://cdn.builder.io/api/v1/image/assets%2Ff11503eeae08475",
+    "lightBg": "https://cdn.builder.io/api/v1/image/assets%2Ff11503eeae08475",
+    "darkBgOriginal": null,
+    "lightBgOriginal": null
+   }
+  },
+  "periods": [
+   {
+    "index": 1,
+    "homeTeamGoals": 0,
+    "awayTeamGoals": 1,
+    "category": "NORMAL",
+    "startTime": 0,
+    "endTime": 1200
+   },
+   "len=5"
+  ],
+  "finishedType": "ENDED_DURING_REGULAR_GAME_TIME",
+  "started": true,
+  "ended": true,
+  "gameTime": 3600,
+  "spectators": 2307,
+  "playOffPair": 0,
+  "playOffPhase": 0,
+  "playOffReqWins": 0,
+  "buyTicketsUrl": "https://www.lippu.fi/artist/jukurit/",
+  "gamblingEvent": {
+   "homeTeamOdds": 4700,
+   "awayTeamOdds": 100,
+   "tieOdds": 3300,
+   "url": "https://www.veikkaus.fi/fi/vedonlyonti/pitkaveto?t=3-1-1&koh"
+  },
+  "iceRink": {
+   "id": 111,
+   "name": "Mikkelin jäähalli",
+   "latitude": 61.6926,
+   "longitude": 27.2546,
+   "streetAddress": "Raviradantie 1",
+   "zip": "50100",
+   "city": "MIKKELI"
+  },
+  "currentPeriod": 3,
+  "referees": [
+   {
+    "firstName": "Eetu",
+    "jersey": 16,
+    "lastName": "Rasalahti",
+    "officialID": 28795517,
+    "roleAbbrv": "PT",
+    "roleName": "Päätuomari",
+    "secondaryID": 0,
+    "tagA": "",
+    "tagB": "",
+    "pictureUrl": null
+   },
+   "len=4"
+  ],
+  "stale": false,
+  "serie": "RUNKOSARJA",
+  "gameWeek": 1
+ },
+ "awards": [
+  {
+   "id": 34516,
+   "awardCategory": 1,
+   "awardIssuer": "Olli-Pekka Aas",
+   "awardName": "Alumni 3 tähteä",
+   "awardPoint": 1,
+   "playerId": 61073597,
+   "teamId": "55786244:hpk"
+  },
+  "len=6"
+ ],
+ "homeTeamPlayers": [
+  {
+   "id": 24783853,
+   "teamId": "292293444:jukurit",
+   "teamName": "Jukurit",
+   "line": 4,
+   "countryOfBirth": "FIN",
+   "placeOfBirth": "Helsinki",
+   "dateOfBirth": "1995-09-23",
+   "nationality": "FIN",
+   "firstName": "Alex",
+   "lastName": "Lintuniemi",
+   "role": "SEVENTH_DEFENSEMAN",
+   "roleCode": "7. P",
+   "handedness": "LEFT",
+   "height": 192,
+   "weight": 105,
+   "captain": false,
+   "rookie": false,
+   "alternateCaptain": true,
+   "jersey": 40,
+   "pictureUrl": "https://liiga-backend-prod.s3.eu-north-1.amazonaws.com/2027/",
+   "injured": false,
+   "suspended": false,
+   "removed": false,
+   "awards": null,
+   "sponsors": null,
+   "extra_description": null,
+   "extra_strengths": null,
+   "extra_rookie_picture": false
+  },
+  "len=31"
+ ],
+ "awayTeamPlayers": [
+  {
+   "id": 21499603,
+   "teamId": "55786244:hpk",
+   "teamName": "HPK",
+   "line": 1,
+   "countryOfBirth": "FIN",
+   "placeOfBirth": "Turku",
+   "dateOfBirth": "1990-02-08",
+   "nationality": "FIN",
+   "firstName": "Anrei",
+   "lastName": "Hakulinen",
+   "role": "LEFT_WING",
+   "roleCode": "VL",
+   "handedness": "LEFT",
+   "height": 188,
+   "weight": 88,
+   "captain": true,
+   "rookie": false,
+   "alternateCaptain": false,
+   "jersey": 94,
+   "pictureUrl": "https://liiga-backend-prod.s3.eu-north-1.amazonaws.com/2027/",
+   "injured": false,
+   "suspended": false,
+   "removed": false,
+   "awards": null,
+   "sponsors": null,
+   "extra_description": null,
+   "extra_strengths": null,
+   "extra_rookie_picture": false
+  },
+  "len=27"
+ ]
+}
