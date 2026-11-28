@@ -2,82 +2,24 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-/* Layout: Energy Manager -linjan kuori. Kiinteä vasen sivupalkki (3 pääkategoriaa), tahmea yläpalkki, yksi työalue.
-   Kolme ulkoasua data-skin-attribuutilla: energy (oletus) · mono (60-30-10) · capman. Lopputulosvärit: koti / jatkoaika / vieras. */
+/* Ulkoasu: Macro Dashboard -linja (am-dashboard-fi). Tumma sivupalkki, Familjen Grotesk / Inter / IBM Plex Mono,
+   mono-chipit, paneelit mustalla yläreunalla. Lopputulosvärit: koti vihreä / jatkoaika neutraali / vieras terrakotta. */
 :root{
-  --bg:#faf9f5; --side:#f5f4ed; --panel:#ffffff; --sunk:#f5f4ed; --hover:#f0eee6;
-  --ink:#141413; --ink2:#3d3d3a; --muted:#73726c; --line:#e8e6dc; --line2:#d9d6ca;
-  --accent:#d97757; --accent2:#c6613f; --accent-bg:#f6e3da; --on-accent:#ffffff;
-  --c-h:#56708f; --c-t:#cf9f22; --c-a:#c4553a; --c-exp:#d9d6ca;
-  --ok:#4f7a3a; --ok-bg:#e8efe1; --warn:#a0601a; --warn-bg:#f8ecd9; --crit:#b3422b; --crit-bg:#f8e3dc; --info:#5e5d59; --info-bg:#f0eee6;
-  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
-  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --shadow:0 1px 2px rgba(20,20,19,.04),0 4px 16px rgba(20,20,19,.05);
-  --radius:14px;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  color-scheme:dark;
-  --bg:#262624; --side:#1f1e1d; --panel:#30302e; --sunk:#2b2b29; --hover:#3a3a37;
-  --ink:#faf9f5; --ink2:#d4d2c9; --muted:#a6a39b; --line:#3e3e3a; --line2:#4d4c47;
-  --accent:#d97757; --accent2:#e08a6c; --accent-bg:#4a3128;
-  --c-h:#86a0c0; --c-t:#e3bb4a; --c-a:#e47b5f; --c-exp:#55534d;
-  --ok:#9cc27f; --ok-bg:#2f3a28; --warn:#e2a35a; --warn-bg:#40331f; --crit:#ec8a72; --crit-bg:#45291f; --info:#c2c0b7; --info-bg:#3a3a37;
-  --shadow:0 1px 2px rgba(0,0,0,.25),0 6px 20px rgba(0,0,0,.25);
-}}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#262624; --side:#1f1e1d; --panel:#30302e; --sunk:#2b2b29; --hover:#3a3a37;
-  --ink:#faf9f5; --ink2:#d4d2c9; --muted:#a6a39b; --line:#3e3e3a; --line2:#4d4c47;
-  --accent:#d97757; --accent2:#e08a6c; --accent-bg:#4a3128;
-  --c-h:#86a0c0; --c-t:#e3bb4a; --c-a:#e47b5f; --c-exp:#55534d;
-  --ok:#9cc27f; --ok-bg:#2f3a28; --warn:#e2a35a; --warn-bg:#40331f; --crit:#ec8a72; --crit-bg:#45291f; --info:#c2c0b7; --info-bg:#3a3a37;
-  --shadow:0 1px 2px rgba(0,0,0,.25),0 6px 20px rgba(0,0,0,.25);
-}
-/* ---- Neutral Mono 60-30-10: valkoinen 60 %, harmaat pinnat 30 %, yksi sininen korostus 10 % */
-:root[data-skin="mono"]{
-  --bg:#ffffff; --side:#f4f5f6; --panel:#ffffff; --sunk:#f4f5f6; --hover:#eceef0;
-  --ink:#111315; --ink2:#3a3e43; --muted:#6c727a; --line:#e6e8eb; --line2:#d3d7dc;
-  --accent:#2b59c3; --accent2:#1f47a3; --accent-bg:#e5ecfa;
-  --c-h:#2b59c3; --c-t:#9aa1aa; --c-a:#111315; --c-exp:#d3d7dc;
-  --serif:Inter,ui-sans-serif,system-ui,sans-serif; --radius:8px;
+  color-scheme:light;
+  --bg:#F6F6F3; --side:#14150F; --panel:#FFFFFF; --sunk:#FAFAF8; --hover:#F1F1EC;
+  --ink:#16170F; --ink2:#4A4C43; --muted:#8A8C81; --line:#E6E6E0; --line2:#D9D9D1;
+  --accent:#1C6B5C; --accent2:#12564A; --accent-bg:#E3EFEA; --on-accent:#FFFFFF;
+  --c-h:#1C6B5C; --c-t:#CFCFC6; --c-a:#B0331B; --c-exp:#D9D9D1;
+  --ok:#1C6B5C; --ok-bg:#E3EFEA; --warn:#96671A; --warn-bg:#F5ECD8; --crit:#94301B; --crit-bg:#F6E2DC; --info:#4A4C43; --info-bg:#EFEFEA;
+  --side2:#22241C; --side-ink:#C9CBC2; --side-muted:#8B8E82; --side-hover:rgba(255,255,255,.045);
+  --disp:'Familjen Grotesk',ui-sans-serif,system-ui,sans-serif;
+  --serif:var(--disp);
+  --sans:'Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --shadow:none;
-}
-@media (prefers-color-scheme:dark){:root[data-skin="mono"]:not([data-theme="light"]){
-  --bg:#141517; --side:#1b1c1f; --panel:#1b1c1f; --sunk:#202226; --hover:#262930;
-  --ink:#f2f3f5; --ink2:#c9ccd1; --muted:#8e949c; --line:#2a2d32; --line2:#3a3e45;
-  --accent:#6e94ec; --accent2:#8eacf0; --accent-bg:#1e2a45;
-  --c-h:#6e94ec; --c-t:#6c727a; --c-a:#f2f3f5; --c-exp:#3a3e45;
-}}
-:root[data-skin="mono"][data-theme="dark"]{
-  --bg:#141517; --side:#1b1c1f; --panel:#1b1c1f; --sunk:#202226; --hover:#262930;
-  --ink:#f2f3f5; --ink2:#c9ccd1; --muted:#8e949c; --line:#2a2d32; --line2:#3a3e45;
-  --accent:#6e94ec; --accent2:#8eacf0; --accent-bg:#1e2a45;
-  --c-h:#6e94ec; --c-t:#6c727a; --c-a:#f2f3f5; --c-exp:#3a3e45;
-}
-/* ---- CapMan: metsänvihreä + messinki paperipohjalla */
-:root[data-skin="capman"]{
-  --bg:#f6f4ee; --side:#1f3d2f; --panel:#ffffff; --sunk:#efece3; --hover:#e9e5d9;
-  --ink:#16201b; --ink2:#38443d; --muted:#6d7570; --line:#e3dfd3; --line2:#d0cbbb;
-  --accent:#1f3d2f; --accent2:#2f5a45; --accent-bg:#e1ebe4;
-  --c-h:#1f3d2f; --c-t:#b08d57; --c-a:#8a3b2e; --c-exp:#d0cbbb;
-  --side-ink:#f1eee4; --side-muted:#a9b8ae; --side-hover:#2a4f3d;
-}
-@media (prefers-color-scheme:dark){:root[data-skin="capman"]:not([data-theme="light"]){
-  --bg:#131a16; --side:#0f1f17; --panel:#1b2620; --sunk:#18211c; --hover:#24332a;
-  --ink:#eef0ea; --ink2:#c7cec8; --muted:#8f9a93; --line:#2a3830; --line2:#3a4a40;
-  --accent:#c9a66b; --accent2:#d9b97f; --accent-bg:#3a3222;
-  --c-h:#7fb394; --c-t:#c9a66b; --c-a:#d98a78; --c-exp:#3a4a40;
-  --side-ink:#eef0ea; --side-muted:#8f9a93; --side-hover:#1d3528;
-}}
-:root[data-skin="capman"][data-theme="dark"]{
-  --bg:#131a16; --side:#0f1f17; --panel:#1b2620; --sunk:#18211c; --hover:#24332a;
-  --ink:#eef0ea; --ink2:#c7cec8; --muted:#8f9a93; --line:#2a3830; --line2:#3a4a40;
-  --accent:#c9a66b; --accent2:#d9b97f; --accent-bg:#3a3222;
-  --c-h:#7fb394; --c-t:#c9a66b; --c-a:#d98a78; --c-exp:#3a4a40;
-  --side-ink:#eef0ea; --side-muted:#8f9a93; --side-hover:#1d3528;
+  --radius:10px;
 }
 [hidden]{display:none!important}
 *{box-sizing:border-box}
@@ -290,10 +232,97 @@ td.win{color:var(--ok);font-weight:600}td.loss{color:var(--crit)}td.open{color:v
 .lv-note{font-size:12.5px;color:var(--muted);margin:8px 0 0;max-width:90ch}
 @media (max-width:900px){.lv-in{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:520px){.lv-in{grid-template-columns:repeat(2,minmax(0,1fr))}.lv-t{font-size:11.5px}.lv-t th,.lv-t td{padding:4px 4px}}
+
+/* ---- Macro Dashboard -linjan komponentit */
+body{font-size:14px;line-height:1.5}
+h1,h2,h3{letter-spacing:-.02em}
+.app{grid-template-columns:268px 1fr}
+.side{border-right:0;padding:0 0 0;padding-left:env(safe-area-inset-left,0px)}
+.brand{display:block;padding:28px 22px 20px}
+.brand .mark{display:none}
+.brand b{font:500 11px/1.3 var(--mono);letter-spacing:.19em;text-transform:uppercase;color:#F2F3EE}
+.brand small{margin-top:6px;font:400 10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--side-muted)}
+.nav{padding:0 12px 14px;gap:2px}
+.nav h6{margin:15px 6px 6px;font:400 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--side-muted)}
+.nav h6:first-child{margin-top:4px}
+.nav a{padding:11px 14px;border-radius:10px;font:500 14px var(--sans);letter-spacing:-.005em;color:#C9CBC2;border:1px solid transparent}
+.nav a svg{display:none}
+.nav a.on{background:#1F2119;border-color:#2C3A32;color:#FBFBF8;font-weight:600}
+.nav a .cnt{font:400 11.5px var(--mono);color:#7C7F73}
+.nav a .cnt.crit{background:none;color:#E58E78;padding:0}
+.nav a .cnt.warn{background:none;color:#D9B56A;padding:0}
+.side-foot{padding:14px 20px 18px;border-top:1px solid var(--side2);gap:6px}
+.side-note{padding:0;font:400 10.5px/1.6 var(--mono);color:var(--side-muted)}
+.top{padding:18px 26px 14px;background:var(--bg);backdrop-filter:none;border-bottom:1px solid var(--ink)}
+.crumb{align-items:baseline;gap:9px}
+.crumb .c1{font:400 14px var(--sans);color:var(--ink2)}
+.crumb .sep{color:var(--muted)}
+.crumb h1{font:600 22px/1.15 var(--disp);letter-spacing:-.025em}
+.pill{font:400 10.5px var(--mono);border-radius:999px;padding:5px 11px;color:var(--ink2);border-color:var(--line2)}
+.menu-btn{border-color:var(--line2);border-radius:9px;background:var(--panel);padding:5px 11px}
+.wrap{padding:18px 26px 120px}
+.stack{gap:16px}
+.panel{border-radius:var(--radius);border-top:2px solid var(--ink);padding:18px 20px 20px}
+.sec-h h2{font:600 17px/1.3 var(--disp)}
+.sec-h .note,.lead{font-size:13px}
+.sec-h .note{font:400 10.5px var(--mono);color:var(--muted)}
+.seg{border-radius:999px;border-color:var(--line2)}
+.seg button{font:400 10.5px var(--mono);padding:5px 12px}
+.filters button{font:400 10.5px var(--mono);padding:4px 11px;border-color:var(--line2)}
+.filters button b{font-family:var(--mono);font-weight:500}
+select.sel,.btn{border-radius:9px;font-size:13px}
+.btn{background:var(--panel)}
+.btn:hover{border-color:var(--ink);background:var(--panel)}
+.st{font:500 10px var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px}
+.st::before{display:none}
+.fact,.tag{font:400 10.5px var(--mono);border-radius:999px}
+.legend{font:400 10.5px var(--mono);color:var(--muted)}
+.legend i{border-radius:2px}
+.day h3{font:500 10px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.g .teams b{font-family:var(--sans);font-weight:600}
+.g .win{font:600 18px/1.1 var(--mono);letter-spacing:-.02em}
+.g .win small{font:400 10.5px var(--mono)}
+.pbar{height:20px;border-radius:3px;font:500 10.5px var(--mono)}
+.pbar .t{color:var(--ink)}
+table{font-size:13px}
+th{font:500 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom-color:var(--ink)}
+td{font-variant-numeric:tabular-nums}
+td:not(.l){font-family:var(--mono);font-size:12.5px}
+td .sub{font-family:var(--sans)}
+.pc{border-radius:3px}
+.rd i{border-radius:1px}
+details.f,details.al{border-radius:var(--radius);box-shadow:none}
+details.al .bar,details.f .bar{width:3px}
+details.al .t,details.f .t{font:600 14.5px/1.35 var(--disp);letter-spacing:-.01em}
+details.al .num,details.f .num{font:600 17px/1.1 var(--mono);letter-spacing:-.02em}
+details.al .num small,details.f .num small{font:400 10px var(--mono);margin-top:3px}
+.fb .txt h4{font:500 10px var(--mono);letter-spacing:.12em}
+.ax,.axl{font-family:var(--mono)}
+.pl{border-radius:var(--radius)}
+.pl b{font:600 17px var(--mono);letter-spacing:-.02em}
+.pl span{font:400 10px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.prose h3{font:600 15px var(--disp)}
+.empty{border-radius:var(--radius);font-size:13px}
+.mk .ev,.lv-t .ev{border-radius:3px;font-family:var(--mono)}
+.lv-kv b{font:600 15px var(--mono)}
+.lv-in label{font:400 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.lv-in input,.lv-in select{border-radius:8px}
+#tip{border-radius:6px;font:400 11px/1.45 var(--mono)}
+.ackrow input{border-radius:9px}
+@media (max-width:860px){
+  .lv-t{display:block;overflow-x:auto;white-space:nowrap}
+  .app{grid-template-columns:1fr}
+  .side{width:268px;padding-top:env(safe-area-inset-top,0px)}
+  .top{padding:12px 16px}
+  .crumb .c1,.crumb .sep{display:none}
+  .crumb h1{font-size:19px}
+  .wrap{padding:14px 12px 110px}
+  .panel{padding:14px 14px 16px}
+}
 </style>
 <div class="app">
   <aside class="side" id="side">
-    <div class="brand"><span class="mark"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 15 13 4"/><path d="M13 4c1.2 1.4 2.6 1.6 3.5 1"/><circle cx="6.5" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg></span><div><b>Liiga Manager</b><small>Runkosarja 2026–27 · malli V2</small></div></div>
+    <div class="brand"><span class="mark"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 15 13 4"/><path d="M13 4c1.2 1.4 2.6 1.6 3.5 1"/><circle cx="6.5" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg></span><div><b>Liiga Manager</b><small>Runkosarja 2026–27</small></div></div>
     <nav class="nav" id="nav">
       <h6>Ennusteet</h6>
       <a href="#live" data-r="live"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="2.2" fill="currentColor" stroke="none"/><path d="M5.8 5.8a6 6 0 0 0 0 8.4M14.2 5.8a6 6 0 0 1 0 8.4"/></svg>Live-ottelut<span class="cnt warn" id="cntLv"></span></a>
@@ -308,19 +337,13 @@ td.win{color:var(--ok);font-weight:600}td.loss{color:var(--crit)}td.open{color:v
       <a href="#malli" data-r="malli"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6z"/><path d="M3 6l7 3.5L17 6M10 9.5v8"/></svg>Malli</a>
     </nav>
     <div class="side-foot">
-      <h6>Ulkoasu</h6>
-      <div class="skin" id="skin">
-        <button type="button" data-s="energy"><i><b style="background:#faf9f5;border:1px solid #d9d6ca"></b><b style="background:#d97757"></b><b style="background:#56708f"></b></i>Energy Manager</button>
-        <button type="button" data-s="mono"><i><b style="background:#fff;border:1px solid #d3d7dc"></b><b style="background:#9aa1aa"></b><b style="background:#2b59c3"></b></i>Neutral Mono 60-30-10</button>
-        <button type="button" data-s="capman"><i><b style="background:#f6f4ee;border:1px solid #d0cbbb"></b><b style="background:#1f3d2f"></b><b style="background:#b08d57"></b></i>CapMan</button>
-      </div>
       <p class="side-note" id="sideNote"></p>
     </div>
   </aside>
   <main class="main">
     <header class="top">
       <button class="menu-btn" id="menuBtn" aria-label="Valikko">☰</button>
-      <div class="crumb"><span class="c1">Liiga Manager</span><span class="sep">/</span><h1 id="c2">Huomiot ja ottelut</h1></div>
+      <div class="crumb"><span class="c1">Liiga</span><span class="sep">›</span><h1 id="c2">Huomiot ja ottelut</h1></div>
       <span class="pill" id="freshPill"></span>
     </header>
     <div class="wrap" id="view"></div>
@@ -357,10 +380,21 @@ $('#freshPill').textContent = 'Tulokset ' + fdate(D.asof) + ' asti · ' + D.n_le
 $('#sideNote').textContent = 'Lähde: liiga.fi (ottelut, xG, kokoonpanot, maalivahdit, jäähyt) ja Veikkauksen ennakkokertoimet. Malli V2.';
 
 /* ---------- jaettu tila: kuittaukset ja valintaloki (db) ---------- */
+/* Claude-artifactin ulkopuolella (GitHub Pages): kuittaukset tämän selaimen muistiin, valintaloki datatiedostosta. */
+function localDb(){
+  const KEY = 'liiga-acks'; const subs = [];
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { return {}; } };
+  const save = o => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e) {} subs.forEach(f => f()); };
+  const snap = o => ({docs: Object.keys(o).map(id => ({id, data: () => o[id]}))});
+  return {collection: name => name === 'acks' ? {
+      onSnapshot: cb => { const f = () => cb(snap(load())); subs.push(f); f(); },
+      doc: id => ({set: async v => { const o = load(); o[id] = v; save(o); }, delete: async () => { const o = load(); delete o[id]; save(o); }})
+    } : {onSnapshot: cb => cb(snap(Object.fromEntries((D.picks || []).map((p, i) => [p.id || 'p' + i, p]))))}};
+}
 let db = null, ACKS = {}, PICKS = [], dbState = 'loading';
 (async () => {
   try { db = await window.claude?.use?.('db'); } catch(e) { db = null; }
-  if (!db) { dbState = 'off'; rerender(); return; }
+  if (!db) db = localDb();
   db.collection('acks').onSnapshot(s => { ACKS = {}; s.docs.forEach(d => ACKS[d.id] = d.data()); dbState = 'ok'; rerender(); }, () => { dbState = 'err'; rerender(); });
   db.collection('picks').onSnapshot(s => { PICKS = s.docs.map(d => ({id: d.id, ...d.data()})); dbState = 'ok'; rerender(); }, () => { dbState = 'err'; rerender(); });
 })();

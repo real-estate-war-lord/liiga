@@ -14,11 +14,12 @@ Santerin tutkimuksellinen Liiga-ennusteprojekti. Kirjoita suomeksi ja lyhyesti. 
 - `data/latest.json`-skeeman muutos vaatii vastaavan muutoksen templaten JS:ään samassa commitissa.
 
 ## Ulkoasu
-- Energy Manager -linjan kuori: vasen sivupalkki, kolme ulkoasua (Energy Manager, Neutral Mono 60-30-10, CapMan).
+- Macro Dashboard -linja (am-dashboard-fi): tumma sivupalkki, Familjen Grotesk (otsikot), Inter (teksti), IBM Plex Mono (luvut, chipit, taulukko-otsikot), paneelit mustalla yläreunalla. Yksi vaalea teema.
+- Värit: koti vihreä #1C6B5C, vieras terrakotta #B0331B, jatkoaika neutraali. Älä lisää uusia värejä ilman syytä.
 - Ei KPI-laatikoita. Ensimmäisenä näytetään se, mikä vaatii huomiota.
 - Sivupalkin kohdat ryhmitellään väliotsikoilla.
 
 ## Tila
 - Sivu ja viimeisin data (24.11.2026) on tuotu Liiga Manager -artifactista.
 - Mallin koodi ei ole vielä repossa, ks. `model/README.md`.
-- Claude-avustaja sekä kuittaukset ja valintaloki toimivat vain Claude-artifactissa. GitHub Pages -sivulla ne ovat pois päältä.
+- GitHub Pages -sivulla kuittaukset tallentuvat selaimen muistiin ja valintaloki luetaan kentästä `picks`. Claude-avustaja toimii vain Claude-artifactissa.

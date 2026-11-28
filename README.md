@@ -1,8 +1,8 @@
-# Liiga Lab
+# Liiga
 
 Liigan runkosarjan 2026–27 ennuste- ja tutkimusmalli. Tutkimuksellinen projekti: toteutuneesta datasta ennustetaan otteluita ja kautta, ja ilmiöt testataan tilastollisesti.
 
-**Sivu (puhelimella):** https://real-estate-war-lord.github.io/liiga-lab/
+**Sivu (puhelimella):** https://real-estate-war-lord.github.io/liiga/
 
 ## Rakenne
 
