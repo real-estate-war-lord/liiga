@@ -1,0 +1,50 @@
+name: probe
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/probe.yml"]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: fetch samples
+        run: |
+          mkdir -p probe && cd probe
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+          get() { code=$(curl -sS -L -m 60 -A "$UA" -H "Accept: application/json" -o "$1" -w "%{http_code}" "$2" || echo ERR); echo "$code $(wc -c <"$1" 2>/dev/null) $1 $2" >> status.txt; }
+          get games_2027.json "https://liiga.fi/api/v2/games?tournament=runkosarja&season=2027"
+          get standings_2027.json "https://liiga.fi/api/v2/standings/?season=2027"
+          get game_a.json "https://liiga.fi/api/v2/games/2027/1274"
+          get game_b.json "https://liiga.fi/api/v2/games/2027/2701274"
+          get game_stats_a.json "https://liiga.fi/api/v2/games/stats/2027/1274"
+          get game_stats_b.json "https://liiga.fi/api/v2/games/stats/2027/2701274"
+          get shotmap_a.json "https://liiga.fi/api/v2/shotmap/2027/1274"
+          get shotmap_b.json "https://liiga.fi/api/v2/shotmap/2027/2701274"
+          get teams_stats.json "https://liiga.fi/api/v2/teams/stats/2027/runkosarja/"
+          get players_stats.json "https://liiga.fi/api/v2/players/stats/summed/2027/2027/runkosarja/false?dataType=basicStats"
+          get games_2026.json "https://liiga.fi/api/v2/games?tournament=runkosarja&season=2026"
+          get odds.json "https://liiga.fi/api/v2/games/odds/2027"
+          cat status.txt
+          python3 - <<'PY'
+          import json,glob
+          def shape(o,d=0):
+              if isinstance(o,dict): return {k:shape(v,d+1) for k,v in list(o.items())[:80]} if d<7 else '{..}'
+              if isinstance(o,list): return [shape(o[0],d+1), f'len={len(o)}'] if o else []
+              return o if not isinstance(o,str) else o[:60]
+          for f in sorted(glob.glob('*.json')):
+              try: j=json.load(open(f))
+              except Exception as e:
+                  open(f+'.shape.txt','w').write('NOT JSON: '+open(f,errors='replace').read()[:600]); continue
+              open(f+'.shape.json','w').write(json.dumps(shape(j),ensure_ascii=False,indent=1))
+          PY
+      - name: commit to probe branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b probe
+          git add -f probe
+          git commit -m "probe samples"
+          git push -f origin probe
