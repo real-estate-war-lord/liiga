@@ -25,6 +25,8 @@ def main() -> None:
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(HEAD + template.replace(MARK, blob), encoding="utf-8")
+    status = {k: data.get(k) for k in ("asof", "built", "stats_asof", "n_left")}
+    (ROOT / "docs" / "status.json").write_text(json.dumps(status, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"docs/index.html: {out.stat().st_size / 1024:.0f} kt, data {data.get('asof')}")
 
 
