@@ -211,7 +211,7 @@ def lineup_and_goalies(played: list[dict], cache: dict, gk_bias: float):
             for p, v in (c[side]["sk"] if c else {}).items():
                 pts[p] = pts.get(p, 0) + v
                 gms[p] = gms.get(p, 0) + 1
-    ppg = {p: pts[p] / gms[p] for p in gms}
+    ppg = {p: (pts[p] + 0.4 * 5) / (gms[p] + 5) for p in gms}  # kutistus kohti sarjan keskitasoa: muutaman ottelun otos ei heiluta
     lin, pen, G, tstarts = {}, {}, {}, {}
     for g in played:
         c = cache.get(str(g["id"]))
