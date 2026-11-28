@@ -40,6 +40,7 @@ CUT_A, CUT_H = -0.484, 0.500
 OT_PJA, OT_A, OT_B = 0.584, -0.142, 0.8353
 GK_SHRINK = 19             # maalivahdin pitkän aikavälin tason kutistus
 N_SIMS = 20000
+CACHE_V = 2                # ottelutilastojen välimuistin versio; nosta, kun compact_stats muuttuu
 MODEL = "V2"
 
 sig = lambda x: 1 / (1 + math.exp(-x))
@@ -151,6 +152,7 @@ def predict(R: dict, home: str, away: str) -> dict:
 # ---------------------------------------------------------------- ottelukohtaiset tilastot (kokoonpano, maalivahdit)
 def compact_stats(stats: dict, detail: dict) -> dict:
     names = {p["id"]: p.get("lastName", "") for k in ("homeTeamPlayers", "awayTeamPlayers") for p in detail.get(k, [])}
+    lines = {p["id"]: p.get("line") for k in ("homeTeamPlayers", "awayTeamPlayers") for p in detail.get(k, []) if p.get("role") == "GOALIE"}
     out = {}
     for side in ("homeTeam", "awayTeam"):
         sk, gk, pen = {}, {}, 0
@@ -161,7 +163,7 @@ def compact_stats(stats: dict, detail: dict) -> dict:
                 s[0] += p["period"].get("points") or 0
                 s[1] += p["period"].get("timeofice") or 0
             for p in per.get("goaliePeriodStats", []):
-                s = gk.setdefault(str(p["playerId"]), dict(name=names.get(p["playerId"], ""), toi=0, toi1=0, ga=0, xga=0.0))
+                s = gk.setdefault(str(p["playerId"]), dict(name=names.get(p["playerId"], ""), line=lines.get(p["playerId"]), toi=0, toi1=0, ga=0, xga=0.0))
                 toi = p["period"].get("timeofice") or 0
                 s["toi"] += toi
                 if per.get("period") == 1:
@@ -178,6 +180,8 @@ def compact_stats(stats: dict, detail: dict) -> dict:
 
 def update_stats_cache(games: list[dict], path: Path, limit: int = 400) -> dict:
     cache = json.loads(path.read_text()) if path.exists() else {}
+    if cache.get("_v") != CACHE_V:
+        cache = {"_v": CACHE_V}
     todo = [g for g in games if g["ended"] and str(g["id"]) not in cache][:limit]
     for i, g in enumerate(todo):
         try:
@@ -195,53 +199,55 @@ def update_stats_cache(games: list[dict], path: Path, limit: int = 400) -> dict:
 
 
 def lineup_and_goalies(played: list[dict], cache: dict, gk_bias: float):
-    """Kokoonpanon vahvuus = pelanneiden kenttäpelaajien aiempi pisteet/ottelu summattuna."""
+    """Kokoonpanon vahvuus = ottelussa pelanneiden kenttäpelaajien pisteet/ottelu (kauden tähänastinen taso) summattuna.
+
+    Jokainen ottelu mitataan samalla, tämänhetkisellä pistetasolla, jotta alkukauden ottelut eivät näytä heikommilta
+    vain siksi, että pisteitä ei ollut vielä kertynyt. Maalivahdin luvut lasketaan vain hänen aloittamistaan otteluista.
+    """
     pts, gms = {}, {}
-    lin = {}       # team -> [vahvuus per ottelu]
-    pen = {}       # team -> [jäähyt, vastustajan jäähyt]
-    G = {}         # (team, pid) -> maalivahdin kertymä
-    tstarts = {}
+    for g in played:
+        c = cache.get(str(g["id"]))
+        for side in ("h", "a"):
+            for p, v in (c[side]["sk"] if c else {}).items():
+                pts[p] = pts.get(p, 0) + v
+                gms[p] = gms.get(p, 0) + 1
+    ppg = {p: pts[p] / gms[p] for p in gms}
+    lin, pen, G, tstarts = {}, {}, {}, {}
     for g in played:
         c = cache.get(str(g["id"]))
         if not c:
             continue
         for side, team, opp in (("h", g["home"], "a"), ("a", g["away"], "h")):
             s = c[side]
-            val = sum(pts.get(p, 0) / gms[p] for p in s["sk"] if gms.get(p))
-            lin.setdefault(team, []).append(val)
+            lin.setdefault(team, []).append(sum(ppg.get(p, 0) for p in s["sk"]))
             pp = pen.setdefault(team, [0, 0, 0])
             pp[0] += s["pen"]
             pp[1] += c[opp]["pen"]
             pp[2] += 1
-            starter = max(s["gk"].items(), key=lambda kv: (kv[1]["toi1"], kv[1]["toi"]), default=None)
+            if not s["gk"]:
+                continue
+            first = [kv for kv in s["gk"].items() if kv[1].get("line") == 1]
+            pid, v = first[0] if len(first) == 1 else max(s["gk"].items(), key=lambda kv: (kv[1]["toi1"], kv[1]["toi"]))
             tstarts[team] = tstarts.get(team, 0) + 1
-            for pid, v in s["gk"].items():
-                r = G.setdefault((team, pid), dict(team=team, name=v["name"], starts=0, ga=0.0, xga=0.0, pulled=0.0, last=""))
-                r["ga"] += v["ga"]
-                r["xga"] += v["xga"]
-                if starter and pid == starter[0]:
-                    r["starts"] += 1
-                    r["last"] = g["date"]
-                    r["_w"] = r.get("_w", 0) + v["toi"] / 3600
-                    if len(s["gk"]) > 1 and v["toi"] < 3300:
-                        r["pulled"] += 1
-                else:
-                    r["_w"] = r.get("_w", 0) + v["toi"] / 3600
-        for side in ("h", "a"):
-            for p, v in c[side]["sk"].items():
-                pts[p] = pts.get(p, 0) + v
-                gms[p] = gms.get(p, 0) + 1
+            r = G.setdefault((team, pid), dict(team=team, name=v["name"], starts=0, ga=0.0, xga=0.0, pulled=0.0, last="", w=0.0))
+            r["starts"] += 1
+            r["ga"] += v["ga"]
+            r["xga"] += v["xga"]
+            r["w"] += v["toi"] / 3600
+            r["last"] = g["date"]
+            if len(s["gk"]) > 1 and v["toi"] < 3300:
+                r["pulled"] += 1
     goalies = []
+    if G:  # sarjan keskitaso aloittajien omasta peliajasta, jolloin ylijäämien summa on nolla
+        gk_bias = sum(r["xga"] - r["ga"] for r in G.values()) / max(sum(r["w"] for r in G.values()), 1)
     for (team, _), r in G.items():
-        if not r["starts"]:
-            continue
-        gsax = r["xga"] - r["ga"] - gk_bias * r.get("_w", r["starts"])
+        gsax = r["xga"] - r["ga"] - gk_bias * r["w"]
         pg = gsax / r["starts"]
         goalies.append(dict(team=team, starts=r["starts"], ga=r["ga"], xga=round(r["xga"], 1), pulled=r["pulled"], last=r["last"],
                             gsax=round(gsax, 2), gsax_pg=round(pg, 2), name=r["name"],
                             q=round(pg * r["starts"] / (r["starts"] + GK_SHRINK), 4),
                             team_starts=tstarts[team], share=round(r["starts"] / tstarts[team], 3)))
-    return lin, pen, goalies
+    return lin, pen, goalies, gk_bias
 
 
 # ---------------------------------------------------------------- joukkuetaulukko
@@ -470,13 +476,12 @@ def main() -> None:
             cache = update_stats_cache(games, cache_path)
         except Exception as e:  # noqa: BLE001
             print(f"Ottelutilastojen haku epäonnistui, käytetään välimuistia: {e}", file=sys.stderr)
+    if cache.get("_v") != CACHE_V:
+        cache = {}
     covered = sum(str(g["id"]) in cache for g in played)
     prev_T = {t["team"]: t for t in prev.get("teams", [])}
     if covered >= 0.9 * len(played):
-        # sarjan keskitaso: maalivahtien xG vastaan − päästetyt per 60 min (tyhjät maalit eivät ole mukana)
-        gks = [v for g in played for side in ("h", "a") for v in cache.get(str(g["id"]), {}).get(side, {}).get("gk", {}).values()]
-        gk_bias = sum(v["xga"] - v["ga"] for v in gks) / max(sum(v["toi"] for v in gks) / 3600, 1)
-        lin, pen, goalies = lineup_and_goalies(played, cache, gk_bias)
+        lin, pen, goalies, gk_bias = lineup_and_goalies(played, cache, gk_bias)
         for t in teams:
             v = lin.get(t, [])
             T[t]["lin_avg"] = round(sum(v) / len(v), 2) if v else None
