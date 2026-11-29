@@ -334,5 +334,21 @@
   "ev": 0.097,
   "result": "win",
   "score": "3–1"
+ },
+ {
+  "id": "2026-11-29-TPS-Sport",
+  "date": "2026-11-29",
+  "home": "TPS",
+  "away": "Sport",
+  "model": "V2",
+  "registered": "2026-11-29T15:26+0200",
+  "pick": "1",
+  "pickLabel": "TPS (1)",
+  "odds": 2.02,
+  "p_model": 0.541,
+  "p_market": 0.474,
+  "ev": 0.093,
+  "result": null,
+  "score": null
  }
 ]
