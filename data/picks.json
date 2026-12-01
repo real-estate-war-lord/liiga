@@ -350,5 +350,21 @@
   "ev": 0.093,
   "result": "win",
   "score": "4–2"
+ },
+ {
+  "id": "2026-12-01-Jukurit-HPK",
+  "date": "2026-12-01",
+  "home": "Jukurit",
+  "away": "HPK",
+  "model": "V2",
+  "registered": "2026-12-01T06:13+0200",
+  "pick": "1",
+  "pickLabel": "Jukurit (1)",
+  "odds": 2.24,
+  "p_model": 0.487,
+  "p_market": 0.424,
+  "ev": 0.09,
+  "result": null,
+  "score": null
  }
 ]
