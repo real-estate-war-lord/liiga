@@ -380,8 +380,8 @@
   "p_model": 0.232,
   "p_market": 0.19,
   "ev": 0.158,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "3–1"
  },
  {
   "id": "2026-12-02-Jokerit-Sport",
@@ -396,8 +396,8 @@
   "p_model": 0.291,
   "p_market": 0.268,
   "ev": 0.033,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "4–1"
  },
  {
   "id": "2026-12-02-KEspoo-SaiPa",
@@ -412,8 +412,8 @@
   "p_model": 0.409,
   "p_market": 0.365,
   "ev": 0.063,
-  "result": null,
-  "score": null
+  "result": "win",
+  "score": "3–2"
  },
  {
   "id": "2026-12-02-KalPa-HPK",
@@ -429,7 +429,7 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "5–4"
  },
  {
   "id": "2026-12-02-KooKoo-Lukko",
@@ -445,7 +445,7 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "2–5"
  },
  {
   "id": "2026-12-02-Pelicans-TPS",
@@ -461,7 +461,7 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "1–2 ja (60 min 1–1)"
  },
  {
   "id": "2026-12-02-Assat-JYP",
@@ -476,6 +476,22 @@
   "p_model": 0.367,
   "p_market": 0.342,
   "ev": 0.022,
+  "result": "loss",
+  "score": "1–3"
+ },
+ {
+  "id": "2026-12-03-Tappara-JYP",
+  "date": "2026-12-03",
+  "home": "Tappara",
+  "away": "JYP",
+  "model": "V2",
+  "registered": "2026-12-03T05:52+0200",
+  "pick": "2",
+  "pickLabel": "JYP (2)",
+  "odds": 3.4,
+  "p_model": 0.35,
+  "p_market": 0.279,
+  "ev": 0.189,
   "result": null,
   "score": null
  }
