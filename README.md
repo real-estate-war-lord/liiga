@@ -14,6 +14,7 @@ Liigan runkosarjan 2026–27 ennuste- ja tutkimusmalli. Tutkimuksellinen projekt
 | `tools/build_site.py` | Yhdistää templaten ja datan → `docs/index.html`. |
 | `model/liiga.py` | Putki: haku liiga.fi:stä, voimaluvut, ennusteet, simulaatio, huomiot, valintaloki. |
 | `model/prior_2026.json` | Edellisen kauden voimaluvut lähtötasoksi. |
+| `data/params_history.json` | Päivittäisen kalibroinnin parametrit ja testitulos ajoittain. |
 | `data/picks.json` | Ennakkorekisteröity valintaloki. Rivejä ei muuteta jälkikäteen. |
 | `data/cache/` | Ottelukohtaiset tilastot (kokoonpanot, maalivahdit, jäähyt). |
 | `.github/workflows/update.yml` | Ajastus kahdesti päivässä ja julkaisu. |
@@ -33,6 +34,7 @@ python3 model/liiga.py && python3 tools/build_site.py
 - Kokoonpanon vahvuus on ainoa ottelukohtainen lisätekijä, joka paransi ennusteita testeissä.
 - Edellinen kausi lähtötasona, paino (10/(10+n))².
 - Erillinen jatkoaika-/voittolaukausmalli.
+- Päivittäinen kalibrointi: kotietu, 1X2-kalibrointi ja jatkoaikaosuus sovitetaan joka ajossa kuluvalla kaudella (kutistus kohti V2:ta) ja otetaan käyttöön vain, jos ne pärjäsivät kauden walk-forward-testissä vähintään yhtä hyvin kuin V2.
 - Kausisimulaatio 20 000 toistoa.
 - Testikaudet (1 099 ottelua): log loss 1,0414, osumatarkkuus 48,2 % (perustaso 1,0614 ja 44,4 %).
 

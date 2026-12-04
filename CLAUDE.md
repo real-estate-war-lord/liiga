@@ -22,7 +22,8 @@ Santerin tutkimuksellinen Liiga-ennusteprojekti. Kirjoita suomeksi ja lyhyesti. 
 - Sivupalkin kohdat ryhmitellään väliotsikoilla.
 
 ## Tila
-- Sivu ja tutkimusosiot (evaluation, calibration, factors, phen, live.params) on tuotu Liiga Manager -artifactista 24.11.2026. Putki ei laske niitä uudelleen, vaan säilyttää ne.
+- Sivu ja monikautiset tutkimusosiot (evaluation, calibration, factors, live.params) on tuotu Liiga Manager -artifactista 24.11.2026. Putki säilyttää ne. Ilmiöiden kuluvan kauden rivit (kotietu, tasapelit, jatkoaika) päivittyvät joka ajossa.
+- Päivittäinen kalibrointi (4.12.2026): joka ajossa kotietu, 1X2-kalibrointi (raja-arvot, kulmakerroin) ja jatkoaikaosuus sovitetaan kuluvalla kaudella kutistaen kohti V2:n arvoja. Uudet arvot otetaan käyttöön vain, jos ne olivat kauden walk-forward-testissä vähintään yhtä hyviä kuin V2 (`recalibrate()`). Tulos: `latest.json` → `recal`, historia `data/params_history.json`.
 - `model/liiga.py` on kirjoitettu uudelleen 28.11.2026, koska alkuperäistä koodia ei ollut tallessa. Ennustekerroksen kertoimet ovat V2:n. Voimalukujen sovitus on kalibroitu V2:n lukuihin (RMSE 0,004), ei kopio.
 - Kokoonpanon vahvuus lasketaan, mutta sitä ei käytetä ottelukohtaisena tekijänä tulevissa otteluissa (kokoonpano ei ole tiedossa etukäteen).
 - Julkaisu: workflow kopioi `docs/`-kansion `gh-pages`-haaraan. Älä puske `gh-pages`-haaraan käsin.

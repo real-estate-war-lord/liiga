@@ -596,6 +596,19 @@ function calChart(){
   g += `<text class="ax" x="${(W+Pd.l)/2}" y="${H-4}" text-anchor="middle">Ennustettu todennäköisyys</text>`;
   return `<div class="chart" style="max-width:420px"><svg viewBox="0 0 ${W} ${H}">${g}</svg><div class="legend" style="margin-top:6px">${Object.keys(nm).map(k => `<span><i style="background:${col[k]}"></i>${nm[k]}</span>`).join('')}</div></div>`;
 }
+function recalPanel(){
+  const r = D.recal; if (!r) return '';
+  const rows = [['home','Kotietu',3],['slope','1X2-kulmakerroin',3],['cut_a','Raja, vieras',3],['cut_h','Raja, koti',3],['p_ja','Jatkoaikaosuus',3]];
+  const v = (k, x) => k === 'p_ja' ? pct(x, 1) : num(x, 3);
+  const verdict = r.n_test < 20 ? `Testiotteluita on vasta ${r.n_test}, joten käytössä ovat V2:n arvot.`
+    : r.adopted ? `Kauden sovitus olisi ollut walk-forward-testissä parempi (log loss ${num(r.ll_daily,4)} vs. ${num(r.ll_fixed,4)}), joten se on käytössä.`
+    : `Kauden sovitus olisi ollut walk-forward-testissä heikompi (log loss ${num(r.ll_daily,4)} vs. ${num(r.ll_fixed,4)}), joten käytössä pysyvät V2:n arvot.`;
+  return `<section class="panel"><div class="sec-h"><h2>Päivittäinen kalibrointi</h2><span class="note">Kuluva kausi, ${D.played.length} ottelua · tulokset ${fdate(D.asof)} asti</span></div>
+   <div class="tbl-wrap"><table><thead><tr><th class="l">Parametri</th><th>V2</th><th>Kausi</th><th>Käytössä</th></tr></thead><tbody>
+   ${rows.map(([k,n]) => `<tr><td class="l">${n}</td><td>${v(k, r.v2[k])}</td><td>${v(k, r.fitted[k])}</td><td><b>${v(k, r.used[k])}</b></td></tr>`).join('')}
+   </tbody></table></div>
+   <p class="lead" style="margin-top:12px">${verdict} Ero ${r.diff == null ? '–' : (r.diff > 0 ? '+' : '') + num(r.diff,4)}${r.ci ? ` (95 % lv ${num(r.ci[0],4)}…${num(r.ci[1],4)})` : ''}, ${r.n_test} ottelua. Sovitus kutistetaan kohti V2:n arvoja, joten yksittäinen viikko ei heiluta mallia.</p></section>`;
+}
 function viewModel(){
   const E = D.evaluation, rows = [['base','Pohjataso (historialliset osuudet)'],['old','Historiamalli (Elo + xG-hybridi, 4 kautta)'],['v1','Kauden malli V1 (vain tämä kausi)'],['v2','V2: kausi + kokoonpano + JA/VL-malli']];
   $('#view').innerHTML = `<div class="stack">
@@ -604,9 +617,10 @@ function viewModel(){
     ${rows.map(([k,n]) => `<tr><td class="l">${k==='v2'?'<b>'+n+'</b>':n}</td><td>${num(E[k].logloss,4)}</td><td>${num(E[k].rps,4)}</td><td>${pct(E[k].acc,1)}</td></tr>`).join('')}
     </tbody></table></div>
     <p class="lead" style="margin-top:12px">Log loss mittaa todennäköisyyksien laatua (pienempi parempi). V2 on paras kaikilla mittareilla. Liigassa satunnaisuuden osuus on silti suuri, joten paraskin malli osuu todennäköisimpään lopputulokseen alle puolessa otteluista.</p></section>
+   ${recalPanel()}
    <div class="g2"><section class="panel"><div class="sec-h"><h2>Kalibraatio</h2><span class="note">V2, testikaudet</span></div>${calChart()}</section>
    <section class="panel prose"><div class="sec-h"><h2>Miten V2 toimii</h2></div><ul>
-    <li><b>Voimaluvut:</b> Poisson-malli, jossa hyökkäys ja puolustus joukkueittain. Tavoitteena 50 % maalit ja 50 % xG, sovitus viikoittain. Edellinen kausi on mukana painolla (10/(10+n))², missä n on kauden pelattuja otteluita. Nyt paino on ${num(D.prior_weight_now,2)}, eli malli nojaa käytännössä tähän kauteen.</li>
+    <li><b>Voimaluvut:</b> Poisson-malli, jossa hyökkäys ja puolustus joukkueittain. Tavoitteena 50 % maalit ja 50 % xG, sovitus joka päivitysajossa. Edellinen kausi on mukana painolla (10/(10+n))², missä n on kauden pelattuja otteluita. Nyt paino on ${num(D.prior_weight_now,2)}, eli malli nojaa käytännössä tähän kauteen.</li>
     <li><b>Kokoonpano:</b> ottelun pelaajien aiemmat pisteet/ottelu verrattuna joukkueen kauden keskiarvoon. Tulevissa otteluissa oletetaan normaali kokoonpano, kunnes kokoonpano julkaistaan.</li>
     <li><b>Kalibrointi:</b> ordered logit, kertoimet maaliero ${num(D.coefs.gd,2)} ja kokoonpano ${num(D.coefs.lin,2)}.</li>
     <li><b>Jatkoaika/VL:</b> ${pct(D.ot_model.p_ja)} tasapeleistä ratkeaa jatkoajalla tasoeron mukaan, loput voittolaukauksilla 50/50.</li>
@@ -640,7 +654,7 @@ function lpredict(g, s){
   const T = Math.max(0, 1 - H - A), c = LV.ot.coef, pOT = LV.ot.p_ja / (1 + Math.exp(-(c[0] + c[1] * (g.lh - g.la)))) + (1 - LV.ot.p_ja) * .5;
   return {H, T, A, fin: H + T * pOT, rem: r.eh + r.ea, eh: r.eh, ea: r.ea};
 }
-const LS = LV.games.map(g => ({sec: g.sec, hg: g.hg, ag: g.ag, pen: g.pen ? {pp: g.pen[0], rem: g.pen[1]} : null, odds: g.odds.slice()}));
+const LS = LV.games.map(g => ({sec: g.sec, hg: g.hg, ag: g.ag, pen: g.pen ? {pp: g.pen[0], rem: g.pen[1]} : null, odds: (g.odds || [0, 0, 0]).slice()}));
 const mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 const pmmss = t => { const m = String(t).trim().match(/^(\d{1,2})(?::(\d{1,2}))?$/); return m ? Math.min(3600, (+m[1]) * 60 + (+(m[2] || 0))) : null; };
 function liveRes(i){

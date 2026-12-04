@@ -31,13 +31,18 @@ SEASON = 2027
 API = "https://liiga.fi/api/v2"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 
-# ---- V2:n kiinteät parametrit (sovitettu aiemmilla kausilla, ei muuteta päivittäin)
-HOME_MULT = 1.11
+# ---- V2:n parametrit (sovitettu kausilla 2015–2026). Ne ovat päivittäisen kalibroinnin lähtötaso (priori):
+# joka ajossa kotietu, 1X2-kalibrointi ja jatkoaikaosuus sovitetaan uudelleen kuluvalla kaudella kutistaen kohti
+# näitä arvoja, ja uudet arvot otetaan käyttöön vain, jos ne olisivat olleet kaudella walk-forward-testissä
+# vähintään yhtä hyviä kuin kiinteät V2-arvot (ks. recalibrate()).
+V2 = dict(home=1.11, cut_a=-0.484, cut_h=0.500, slope=0.8046, p_ja=0.584, ot_a=-0.142, ot_b=0.8353)
+PRIOR_SD = dict(cut_a=0.15, cut_h=0.15, slope=0.15)   # 1X2-kalibroinnin priorin hajonta
+HOME_PRIOR_GOALS = 400     # kotiedun priorin vahvuus maaleina
+PJA_PRIOR_N = 200          # jatkoaikaosuuden priorin vahvuus tasapeleinä
+MIN_CAL_GAMES = 40         # kalibrointia ei tehdä ennen tätä
 GOAL_WEIGHT = 0.5          # maalien osuus tavoitteesta, loppu xG
 RIDGE = 40.0
-SLOPE = 0.8046             # järjestetty logit: odotettujen maalien ero -> 1X2
-CUT_A, CUT_H = -0.484, 0.500
-OT_PJA, OT_A, OT_B = 0.584, -0.142, 0.8353
+P = dict(V2)               # käytössä olevat parametrit; main() päivittää
 GK_SHRINK = 19             # maalivahdin pitkän aikavälin tason kutistus
 N_SIMS = 20000
 CACHE_V = 2                # ottelutilastojen välimuistin versio; nosta, kun compact_stats muuttuu
@@ -92,19 +97,23 @@ def parse_games(raw: list) -> list[dict]:
 
 
 # ---------------------------------------------------------------- voimaluvut
-def fit(games: list[dict], teams: list[str], w: float = GOAL_WEIGHT, lam: float = RIDGE, iters: int = 80):
-    """Poisson-tyyppinen hyökkäys/puolustus-sovitus tavoitteeseen w*maalit + (1-w)*xG (60 min)."""
+def fit(games: list[dict], teams: list[str], w: float = GOAL_WEIGHT, lam: float = RIDGE, iters: int = 80,
+        home: float | None = None, est_home: bool = False):
+    """Poisson-tyyppinen hyökkäys/puolustus-sovitus tavoitteeseen w*maalit + (1-w)*xG (60 min).
+
+    est_home: kotietu sovitetaan samalla, harjaregressiolla kohti arvoa `home` (priori HOME_PRIOR_GOALS maalia)."""
+    home = home or P["home"]
     idx = {t: i for i, t in enumerate(teams)}
     n = len(teams)
     if not games:
-        return math.log(2.6), dict.fromkeys(teams, 0.0), dict.fromkeys(teams, 0.0)
+        return math.log(2.6), dict.fromkeys(teams, 0.0), dict.fromkeys(teams, 0.0), home
     H = np.array([idx[g["home"]] for g in games])
     A = np.array([idx[g["away"]] for g in games])
     yh = np.array([w * g["hg60"] + (1 - w) * g["xh"] for g in games])
     ya = np.array([w * g["ag60"] + (1 - w) * g["xa"] for g in games])
     att, de = np.zeros(n), np.zeros(n)
-    lh = math.log(HOME_MULT)
-    c = math.log((yh.sum() / HOME_MULT + ya.sum()) / (2 * len(games)))
+    lh0 = lh = math.log(home)
+    c = math.log((yh.sum() / home + ya.sum()) / (2 * len(games)))
     for _ in range(iters):
         mh, ma = np.exp(c + lh + att[H] - de[A]), np.exp(c + att[A] - de[H])
         ga = np.bincount(H, yh - mh, n) + np.bincount(A, ya - ma, n) - lam * att
@@ -115,14 +124,17 @@ def fit(games: list[dict], teams: list[str], w: float = GOAL_WEIGHT, lam: float 
         de += 0.7 * gd / hd
         att -= att.mean()
         de -= de.mean()
+        if est_home:
+            mh = np.exp(c + lh + att[H] - de[A])
+            lh += 0.7 * ((yh - mh).sum() - HOME_PRIOR_GOALS * (lh - lh0)) / (mh.sum() + HOME_PRIOR_GOALS)
         mh, ma = np.exp(c + lh + att[H] - de[A]), np.exp(c + att[A] - de[H])
         c += math.log((yh.sum() + ya.sum()) / (mh.sum() + ma.sum()))
-    return float(c), dict(zip(teams, att.tolist())), dict(zip(teams, de.tolist()))
+    return float(c), dict(zip(teams, att.tolist())), dict(zip(teams, de.tolist())), math.exp(lh)
 
 
-def ratings(played: list[dict], teams: list[str], prior: dict) -> dict:
+def ratings(played: list[dict], teams: list[str], prior: dict, home: float | None = None, est_home: bool = False) -> dict:
     """Kuluvan kauden sovitus + edellinen kausi lähtötasona painolla (10/(10+n))^2."""
-    c, att, de = fit(played, teams)
+    c, att, de, hm = fit(played, teams, home=home, est_home=est_home)
     gp = dict.fromkeys(teams, 0)
     for g in played:
         gp[g["home"]] += 1
@@ -133,18 +145,19 @@ def ratings(played: list[dict], teams: list[str], prior: dict) -> dict:
         c=(1 - kbar) * c + kbar * prior["c"],
         att={t: (1 - k[t]) * att[t] + k[t] * prior["att"].get(t, 0.0) for t in teams},
         de={t: (1 - k[t]) * de[t] + k[t] * prior["def"].get(t, 0.0) for t in teams},
-        prior_weight=kbar,
+        prior_weight=kbar, home=hm,
     )
 
 
-def predict(R: dict, home: str, away: str) -> dict:
-    xh = math.exp(R["c"] + math.log(HOME_MULT) + R["att"][home] - R["de"][away])
+def predict(R: dict, home: str, away: str, Q: dict | None = None) -> dict:
+    Q = Q or P
+    xh = math.exp(R["c"] + math.log(R.get("home", Q["home"])) + R["att"][home] - R["de"][away])
     xa = math.exp(R["c"] + R["att"][away] - R["de"][home])
     d = xh - xa
-    pA = sig(CUT_A - SLOPE * d)
-    pH = 1 - sig(CUT_H - SLOPE * d)
+    pA = sig(Q["cut_a"] - Q["slope"] * d)
+    pH = 1 - sig(Q["cut_h"] - Q["slope"] * d)
     pT = 1 - pA - pH
-    q = (1 - OT_PJA) / 2 + OT_PJA * sig(OT_A + OT_B * d)
+    q = (1 - Q["p_ja"]) / 2 + Q["p_ja"] * sig(Q["ot_a"] + Q["ot_b"] * d)
     return dict(pH=round(pH, 4), pT=round(pT, 4), pA=round(pA, 4), p_home_final=round(pH + pT * q, 4),
                 xg_h=round(xh, 2), xg_a=round(xa, 2), _q=q)
 
@@ -414,6 +427,108 @@ def update_picks(picks: list[dict], games: list[dict], up_by_key: dict, now: dt.
     return picks
 
 
+# ---------------------------------------------------------------- päivittäinen kalibrointi
+def _ol_probs(th, d):
+    ca, ch, sl = th
+    pA = 1 / (1 + np.exp(-(ca - sl * d)))
+    pH = 1 - 1 / (1 + np.exp(-(ch - sl * d)))
+    return np.clip(np.c_[pH, 1 - pA - pH, pA], 1e-9, 1)
+
+
+def fit_ol(d: np.ndarray, y: np.ndarray) -> dict:
+    """1X2-kalibroinnin (raja-arvot ja kulmakerroin) MAP-sovitus: kuluvan kauden ottelut + normaalipriori V2:n arvoissa."""
+    th0 = np.array([V2["cut_a"], V2["cut_h"], V2["slope"]])
+    sd = np.array([PRIOR_SD["cut_a"], PRIOR_SD["cut_h"], PRIOR_SD["slope"]])
+    f = lambda th: -np.log(_ol_probs(th, d)[np.arange(len(y)), y]).sum() + 0.5 * (((th - th0) / sd) ** 2).sum()
+    th, e = th0.copy(), 1e-4
+    for _ in range(30):  # Newton numeerisilla derivaatoilla (3 parametria)
+        g = np.array([(f(th + e * np.eye(3)[i]) - f(th - e * np.eye(3)[i])) / (2 * e) for i in range(3)])
+        Hm = np.array([[(f(th + e * (np.eye(3)[i] + np.eye(3)[j])) - f(th + e * (np.eye(3)[i] - np.eye(3)[j]))
+                         - f(th - e * (np.eye(3)[i] - np.eye(3)[j])) + f(th - e * (np.eye(3)[i] + np.eye(3)[j]))) / (4 * e * e)
+                        for j in range(3)] for i in range(3)])
+        step = np.linalg.solve(Hm + 1e-6 * np.eye(3), g)
+        t, f0 = 1.0, f(th)
+        while f(th - t * step) > f0 and t > 1e-4:
+            t /= 2
+        th = th - t * step
+        if np.abs(t * step).max() < 1e-6:
+            break
+    return dict(cut_a=float(th[0]), cut_h=float(th[1]), slope=float(th[2]))
+
+
+def fit_pja(games: list[dict]) -> float:
+    ties = [g for g in games if g["ot"] in ("OT", "SO")]
+    return (sum(g["ot"] == "OT" for g in ties) + PJA_PRIOR_N * V2["p_ja"]) / (len(ties) + PJA_PRIOR_N)
+
+
+def skellam0(lh: float, la: float) -> float:
+    ph, pa, s = math.exp(-lh), math.exp(-la), 0.0
+    for k in range(15):
+        s += ph * pa
+        ph *= lh / (k + 1)
+        pa *= la / (k + 1)
+    return s
+
+
+def recalibrate(played: list[dict], teams: list[str], prior: dict) -> dict:
+    """Sovittaa kotiedun, 1X2-kalibroinnin ja jatkoaikaosuuden kuluvalla kaudella ja testaa ne walk-forward.
+
+    Jokaiselle ottelupäivälle: voimaluvut ja parametrit sovitetaan vain sitä edeltävillä otteluilla, ennustetaan päivän
+    ottelut ja verrataan kiinteisiin V2-parametreihin samoissa otteluissa. Päivän parametrit sovitetaan kaikilla otteluilla."""
+    dates = sorted({g["date"] for g in played})
+    hist_d, hist_y = [], []           # kalibroinnin aineisto: walk-forward maaliero-odotus ja 60 min tulos
+    ll_fix, ll_day, xg_rows = [], [], []
+    for day in dates:
+        before = [g for g in played if g["date"] < day]
+        today_g = [g for g in played if g["date"] == day]
+        Rf = ratings(before, teams, prior, home=V2["home"])
+        Rd = ratings(before, teams, prior, home=V2["home"], est_home=len(before) >= MIN_CAL_GAMES)
+        Qd = dict(V2)
+        if len(hist_y) >= MIN_CAL_GAMES:
+            Qd.update(fit_ol(np.array(hist_d), np.array(hist_y)), p_ja=fit_pja(before))
+        for g in today_g:
+            y = 0 if g["hg60"] > g["ag60"] else 2 if g["hg60"] < g["ag60"] else 1
+            pf, pd_ = predict(Rf, g["home"], g["away"], V2), predict(Rd, g["home"], g["away"], Qd)
+            xg_rows.append((pd_["xg_h"], pd_["xg_a"], y))
+            if len(before) >= MIN_CAL_GAMES:
+                ll_fix.append(-math.log(max((pf["pH"], pf["pT"], pf["pA"])[y], 1e-9)))
+                ll_day.append(-math.log(max((pd_["pH"], pd_["pT"], pd_["pA"])[y], 1e-9)))
+            hist_d.append(pd_["xg_h"] - pd_["xg_a"])
+            hist_y.append(y)
+    R_all = ratings(played, teams, prior, home=V2["home"], est_home=True)
+    new = dict(V2, home=R_all["home"], p_ja=fit_pja(played), **fit_ol(np.array(hist_d), np.array(hist_y)))
+    n = len(ll_fix)
+    diff = np.array(ll_day) - np.array(ll_fix)
+    se = float(diff.std(ddof=1) / math.sqrt(n)) if n > 2 else None
+    adopt = bool(n >= 20 and diff.mean() <= 0)
+    return dict(new=new, adopt=adopt, n_test=n, ll_fixed=round(float(np.mean(ll_fix)), 4) if n else None,
+                ll_daily=round(float(np.mean(ll_day)), 4) if n else None, diff=round(float(diff.mean()), 4) if n else None,
+                ci=[round(float(diff.mean()) - 1.96 * se, 4), round(float(diff.mean()) + 1.96 * se, 4)] if se else None,
+                tie_exp=round(float(np.mean([skellam0(a, b) for a, b, _ in xg_rows])), 4) if xg_rows else None)
+
+
+def season_phen(prev_phen: dict, played: list[dict], tie_exp: float | None) -> dict:
+    """Päivittää ilmiöiden kuluvan kauden rivit (kotietu, tasapelit, jatkoaika). Aiempien kausien rivit pysyvät."""
+    ph = json.loads(json.dumps(prev_phen or {}))
+    n = len(played)
+    if not n:
+        return ph
+    hw = sum(g["hg"] > g["ag"] for g in played) / n
+    hpts = sum((3 if g["ot"] == "REG" else 2) if g["hg"] > g["ag"] else (0 if g["ot"] == "REG" else 1) for g in played)
+    apts = sum((3 if g["ot"] == "REG" else 2) if g["ag"] > g["hg"] else (0 if g["ot"] == "REG" else 1) for g in played)
+    row = dict(season=SEASON, n=n, home_win=round(hw, 4), home_pts_share=round(hpts / max(hpts + apts, 1), 4),
+               goal_diff=round(sum(g["hg"] - g["ag"] for g in played) / n, 4), goals_pg=round(sum(g["hg"] + g["ag"] for g in played) / n, 4))
+    home = ph.setdefault("home", {}).setdefault("by_season", [])
+    ph["home"]["by_season"] = [r for r in home if r.get("season") != SEASON] + [row]
+    tie = dict(season=SEASON, obs=round(sum(g["hg60"] == g["ag60"] for g in played) / n, 4), exp=tie_exp)
+    ties = ph.setdefault("ties", {}).setdefault("by_season", [])
+    ph["ties"]["by_season"] = [r for r in ties if r.get("season") != SEASON] + [tie]
+    tg = [g for g in played if g["ot"] in ("OT", "SO")]
+    ph.setdefault("ot", {})["season"] = dict(n=len(tg), share_ot=round(sum(g["ot"] == "OT" for g in tg) / max(len(tg), 1), 4),
+                                             home_win=round(sum(g["hg"] > g["ag"] for g in tg) / max(len(tg), 1), 4))
+    return ph
+
+
 # ---------------------------------------------------------------- pääohjelma
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -434,9 +549,22 @@ def main() -> None:
     prior = json.loads((ROOT / "model" / "prior_2026.json").read_text())
     out_path = ROOT / "data" / "latest.json"
     prev = json.loads(out_path.read_text())
-    D = dict(prev)  # tutkimusosiot (evaluation, calibration, factors, phen, live.params) säilyvät ennallaan
+    D = dict(prev)  # monikautiset tutkimusosiot (evaluation, calibration, factors, live.params) säilyvät ennallaan
 
-    R = ratings(played, teams, prior)
+    # päivittäinen kalibrointi: uudet parametrit käyttöön vain, jos ne olivat kaudella walk-forward vähintään yhtä hyviä
+    rc = recalibrate(played, teams, prior)
+    P.clear()
+    P.update(rc["new"] if rc["adopt"] else V2)
+    R = ratings(played, teams, prior, home=V2["home"], est_home=rc["adopt"])
+    P["home"] = R["home"]
+    hist_path = ROOT / "data" / "params_history.json"
+    hist = json.loads(hist_path.read_text()) if hist_path.exists() else []
+    entry = dict(asof=played[-1]["date"], n=len(played), adopted=rc["adopt"], used={k: round(v, 4) for k, v in P.items()},
+                 fitted={k: round(v, 4) for k, v in rc["new"].items()}, n_test=rc["n_test"], ll_fixed=rc["ll_fixed"],
+                 ll_daily=rc["ll_daily"], diff=rc["diff"], ci=rc["ci"])
+    hist = [h for h in hist if h["asof"] != entry["asof"]] + [entry]
+    hist_path.write_text(json.dumps(hist, ensure_ascii=False, indent=1) + "\n")
+    D["phen"] = season_phen(prev.get("phen"), played, rc["tie_exp"])
     T = team_table(played, teams)
 
     # tulevat ottelut
@@ -533,7 +661,12 @@ def main() -> None:
         alerts=alerts, upcoming=[{k: v for k, v in u.items() if not k.startswith("_")} for u in upcoming], sim=sim,
         teams=team_rows, goalies=goalies, played=out_played,
         season_track=dict(logloss=round(sum(ll) / len(ll), 4), n=len(ll), acc=round(sum(acc) / len(acc), 4)),
-        home_mult=HOME_MULT, gk_bias=round(gk_bias, 3), prior_weight_now=round(R["prior_weight"], 3), live=live, picks=picks,
+        home_mult=round(P["home"], 3), coefs=dict(prev.get("coefs", {}), gd=round(P["slope"], 4)),
+        ot_model=dict(p_ja=round(P["p_ja"], 3), coef=[P["ot_a"], P["ot_b"]]),
+        recal=dict(v2={k: v for k, v in V2.items()}, used={k: round(v, 4) for k, v in P.items()}, fitted=entry["fitted"],
+                   adopted=rc["adopt"], n_test=rc["n_test"], ll_fixed=rc["ll_fixed"], ll_daily=rc["ll_daily"], diff=rc["diff"], ci=rc["ci"],
+                   history=[dict(asof=h["asof"], home=h["used"]["home"], slope=h["used"]["slope"], p_ja=h["used"]["p_ja"], adopted=h["adopted"]) for h in hist[-60:]]),
+        gk_bias=round(gk_bias, 3), prior_weight_now=round(R["prior_weight"], 3), live=live, picks=picks,
     )
     out_path.write_text(json.dumps(D, ensure_ascii=False, separators=(",", ":")))
     print(f"data/latest.json: tulokset {D['asof']} asti, {len(out_played)} pelattu, {len(upcoming)} jäljellä, "
