@@ -508,8 +508,8 @@
   "p_model": 0.234,
   "p_market": 0.204,
   "ev": 0.086,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "4–0"
  },
  {
   "id": "2026-12-04-Jukurit-SaiPa",
@@ -524,8 +524,8 @@
   "p_model": 0.37,
   "p_market": 0.325,
   "ev": 0.091,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "2–5"
  },
  {
   "id": "2026-12-04-Lukko-Karpat",
@@ -541,7 +541,7 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "6–0"
  },
  {
   "id": "2026-12-04-Sport-KalPa",
@@ -557,7 +557,7 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "3–2 vl (60 min 2–2)"
  },
  {
   "id": "2026-12-04-TPS-Assat",
@@ -573,6 +573,6 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "2–0"
  }
 ]
