@@ -588,8 +588,8 @@
   "p_model": 0.302,
   "p_market": 0.286,
   "ev": 0.013,
-  "result": null,
-  "score": null
+  "result": "win",
+  "score": "3–1"
  },
  {
   "id": "2026-12-05-JYP-Ilves",
@@ -604,8 +604,8 @@
   "p_model": 0.39,
   "p_market": 0.325,
   "ev": 0.15,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "3–2 ja (60 min 2–2)"
  },
  {
   "id": "2026-12-05-KooKoo-KEspoo",
@@ -621,7 +621,7 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "1–4"
  },
  {
   "id": "2026-12-05-Lukko-Karpat",
@@ -637,7 +637,7 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "2–4"
  },
  {
   "id": "2026-12-05-Pelicans-Jokerit",
@@ -652,8 +652,8 @@
   "p_model": 0.476,
   "p_market": 0.408,
   "ev": 0.118,
-  "result": null,
-  "score": null
+  "result": "win",
+  "score": "5–2"
  },
  {
   "id": "2026-12-05-SaiPa-Jukurit",
@@ -668,8 +668,8 @@
   "p_model": 0.268,
   "p_market": 0.196,
   "ev": 0.301,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "2–3 ja (60 min 2–2)"
  },
  {
   "id": "2026-12-05-Assat-KalPa",
@@ -685,6 +685,6 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "3–4"
  }
 ]
