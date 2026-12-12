@@ -956,8 +956,8 @@
   "p_model": 0.431,
   "p_market": 0.375,
   "ev": 0.098,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "2–1 ja (60 min 1–1)"
  },
  {
   "id": "2026-12-12-KEspoo-Lukko",
@@ -973,7 +973,7 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "3–4 vl (60 min 3–3)"
  },
  {
   "id": "2026-12-12-KalPa-Jokerit",
@@ -989,7 +989,7 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "2–1 vl (60 min 1–1)"
  },
  {
   "id": "2026-12-12-KooKoo-Ilves",
@@ -1004,8 +1004,8 @@
   "p_model": 0.212,
   "p_market": 0.154,
   "ev": 0.324,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "4–5 ja (60 min 4–4)"
  },
  {
   "id": "2026-12-12-Karpat-HIFK",
@@ -1020,8 +1020,8 @@
   "p_model": 0.35,
   "p_market": 0.332,
   "ev": 0.009,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "4–2"
  },
  {
   "id": "2026-12-12-Assat-Tappara",
@@ -1036,7 +1036,7 @@
   "p_model": 0.367,
   "p_market": 0.296,
   "ev": 0.188,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "3–5"
  }
 ]
