@@ -1038,5 +1038,21 @@
   "ev": 0.188,
   "result": "loss",
   "score": "3–5"
+ },
+ {
+  "id": "2026-12-14-KEspoo-Jukurit",
+  "date": "2026-12-14",
+  "home": "K-Espoo",
+  "away": "Jukurit",
+  "model": "V2",
+  "registered": "2026-12-14T06:36+0200",
+  "pick": null,
+  "pickLabel": null,
+  "odds": null,
+  "p_model": null,
+  "p_market": null,
+  "ev": null,
+  "result": null,
+  "score": null
  }
 ]
