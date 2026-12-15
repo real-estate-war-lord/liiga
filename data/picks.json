@@ -1054,5 +1054,37 @@
   "ev": null,
   "result": null,
   "score": "3–0"
+ },
+ {
+  "id": "2026-12-15-Ilves-HPK",
+  "date": "2026-12-15",
+  "home": "Ilves",
+  "away": "HPK",
+  "model": "V2",
+  "registered": "2026-12-15T12:59+0200",
+  "pick": "1",
+  "pickLabel": "Ilves (1)",
+  "odds": 1.88,
+  "p_model": 0.581,
+  "p_market": 0.509,
+  "ev": 0.093,
+  "result": null,
+  "score": null
+ },
+ {
+  "id": "2026-12-15-KooKoo-KalPa",
+  "date": "2026-12-15",
+  "home": "KooKoo",
+  "away": "KalPa",
+  "model": "V2",
+  "registered": "2026-12-15T12:59+0200",
+  "pick": "1",
+  "pickLabel": "KooKoo (1)",
+  "odds": 3.29,
+  "p_model": 0.32,
+  "p_market": 0.291,
+  "ev": 0.054,
+  "result": null,
+  "score": null
  }
 ]
