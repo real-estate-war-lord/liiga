@@ -1068,8 +1068,8 @@
   "p_model": 0.581,
   "p_market": 0.509,
   "ev": 0.093,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "2–4"
  },
  {
   "id": "2026-12-15-KooKoo-KalPa",
@@ -1084,6 +1084,54 @@
   "p_model": 0.32,
   "p_market": 0.291,
   "ev": 0.054,
+  "result": "win",
+  "score": "3–1"
+ },
+ {
+  "id": "2026-12-16-HIFK-Pelicans",
+  "date": "2026-12-16",
+  "home": "HIFK",
+  "away": "Pelicans",
+  "model": "V2",
+  "registered": "2026-12-16T02:24+0200",
+  "pick": "2",
+  "pickLabel": "Pelicans (2)",
+  "odds": 2.88,
+  "p_model": 0.356,
+  "p_market": 0.329,
+  "ev": 0.026,
+  "result": null,
+  "score": null
+ },
+ {
+  "id": "2026-12-16-Jokerit-Lukko",
+  "date": "2026-12-16",
+  "home": "Jokerit",
+  "away": "Lukko",
+  "model": "V2",
+  "registered": "2026-12-16T02:24+0200",
+  "pick": null,
+  "pickLabel": null,
+  "odds": null,
+  "p_model": null,
+  "p_market": null,
+  "ev": null,
+  "result": null,
+  "score": null
+ },
+ {
+  "id": "2026-12-16-Sport-JYP",
+  "date": "2026-12-16",
+  "home": "Sport",
+  "away": "JYP",
+  "model": "V2",
+  "registered": "2026-12-16T02:24+0200",
+  "pick": null,
+  "pickLabel": null,
+  "odds": null,
+  "p_model": null,
+  "p_market": null,
+  "ev": null,
   "result": null,
   "score": null
  }
