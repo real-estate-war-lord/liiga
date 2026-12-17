@@ -1134,5 +1134,37 @@
   "ev": null,
   "result": null,
   "score": "2–1"
+ },
+ {
+  "id": "2026-12-17-Ilves-KooKoo",
+  "date": "2026-12-17",
+  "home": "Ilves",
+  "away": "KooKoo",
+  "model": "V2",
+  "registered": "2026-12-17T12:58+0200",
+  "pick": "2",
+  "pickLabel": "KooKoo (2)",
+  "odds": 8.25,
+  "p_model": 0.152,
+  "p_market": 0.117,
+  "ev": 0.253,
+  "result": null,
+  "score": null
+ },
+ {
+  "id": "2026-12-17-Karpat-KEspoo",
+  "date": "2026-12-17",
+  "home": "Kärpät",
+  "away": "K-Espoo",
+  "model": "V2",
+  "registered": "2026-12-17T12:58+0200",
+  "pick": "2",
+  "pickLabel": "K-Espoo (2)",
+  "odds": 2.75,
+  "p_model": 0.383,
+  "p_market": 0.348,
+  "ev": 0.054,
+  "result": null,
+  "score": null
  }
 ]
