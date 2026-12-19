@@ -1181,7 +1181,7 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "5–4"
  },
  {
   "id": "2026-12-18-JYP-Assat",
@@ -1197,7 +1197,7 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "3–0"
  },
  {
   "id": "2026-12-18-Jukurit-Jokerit",
@@ -1213,7 +1213,7 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "4–5"
  },
  {
   "id": "2026-12-18-Pelicans-TPS",
@@ -1228,8 +1228,8 @@
   "p_model": 0.346,
   "p_market": 0.295,
   "ev": 0.121,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "2–1"
  },
  {
   "id": "2026-12-18-SaiPa-HPK",
@@ -1244,8 +1244,8 @@
   "p_model": 0.558,
   "p_market": 0.516,
   "ev": 0.032,
-  "result": null,
-  "score": null
+  "result": "win",
+  "score": "4–0"
  },
  {
   "id": "2026-12-18-Tappara-KalPa",
@@ -1260,6 +1260,102 @@
   "p_model": 0.254,
   "p_market": 0.185,
   "ev": 0.308,
+  "result": "loss",
+  "score": "1–2 ja (60 min 1–1)"
+ },
+ {
+  "id": "2026-12-19-HPK-HIFK",
+  "date": "2026-12-19",
+  "home": "HPK",
+  "away": "HIFK",
+  "model": "V2",
+  "registered": "2026-12-19T12:04+0200",
+  "pick": "2",
+  "pickLabel": "HIFK (2)",
+  "odds": 2.95,
+  "p_model": 0.366,
+  "p_market": 0.323,
+  "ev": 0.079,
+  "result": null,
+  "score": null
+ },
+ {
+  "id": "2026-12-19-KalPa-Tappara",
+  "date": "2026-12-19",
+  "home": "KalPa",
+  "away": "Tappara",
+  "model": "V2",
+  "registered": "2026-12-19T12:04+0200",
+  "pick": "1",
+  "pickLabel": "KalPa (1)",
+  "odds": 3.4,
+  "p_model": 0.344,
+  "p_market": 0.28,
+  "ev": 0.168,
+  "result": null,
+  "score": null
+ },
+ {
+  "id": "2026-12-19-KooKoo-Pelicans",
+  "date": "2026-12-19",
+  "home": "KooKoo",
+  "away": "Pelicans",
+  "model": "V2",
+  "registered": "2026-12-19T12:04+0200",
+  "pick": "2",
+  "pickLabel": "Pelicans (2)",
+  "odds": 2.37,
+  "p_model": 0.463,
+  "p_market": 0.403,
+  "ev": 0.096,
+  "result": null,
+  "score": null
+ },
+ {
+  "id": "2026-12-19-Lukko-Ilves",
+  "date": "2026-12-19",
+  "home": "Lukko",
+  "away": "Ilves",
+  "model": "V2",
+  "registered": "2026-12-19T12:04+0200",
+  "pick": "1",
+  "pickLabel": "Lukko (1)",
+  "odds": 2.55,
+  "p_model": 0.42,
+  "p_market": 0.373,
+  "ev": 0.072,
+  "result": null,
+  "score": null
+ },
+ {
+  "id": "2026-12-19-Sport-Karpat",
+  "date": "2026-12-19",
+  "home": "Sport",
+  "away": "Kärpät",
+  "model": "V2",
+  "registered": "2026-12-19T12:04+0200",
+  "pick": "1",
+  "pickLabel": "Sport (1)",
+  "odds": 3.0,
+  "p_model": 0.363,
+  "p_market": 0.318,
+  "ev": 0.09,
+  "result": null,
+  "score": null
+ },
+ {
+  "id": "2026-12-19-Assat-KEspoo",
+  "date": "2026-12-19",
+  "home": "Ässät",
+  "away": "K-Espoo",
+  "model": "V2",
+  "registered": "2026-12-19T12:04+0200",
+  "pick": "1",
+  "pickLabel": "Ässät (1)",
+  "odds": 2.78,
+  "p_model": 0.389,
+  "p_market": 0.343,
+  "ev": 0.081,
   "result": null,
   "score": null
  }
