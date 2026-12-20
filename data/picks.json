@@ -1358,5 +1358,21 @@
   "ev": 0.081,
   "result": "loss",
   "score": "1–3"
+ },
+ {
+  "id": "2026-12-20-Jokerit-SaiPa",
+  "date": "2026-12-20",
+  "home": "Jokerit",
+  "away": "SaiPa",
+  "model": "V2",
+  "registered": "2026-12-20T12:10+0200",
+  "pick": "1",
+  "pickLabel": "Jokerit (1)",
+  "odds": 3.6,
+  "p_model": 0.315,
+  "p_market": 0.267,
+  "ev": 0.132,
+  "result": null,
+  "score": null
  }
 ]
