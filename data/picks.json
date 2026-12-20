@@ -1372,7 +1372,7 @@
   "p_model": 0.315,
   "p_market": 0.267,
   "ev": 0.132,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "4–7"
  }
 ]
