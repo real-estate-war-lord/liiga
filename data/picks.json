@@ -1388,8 +1388,8 @@
   "p_model": 0.291,
   "p_market": 0.26,
   "ev": 0.076,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "3–2 ja (60 min 2–2)"
  },
  {
   "id": "2026-12-21-TPS-Karpat",
@@ -1404,7 +1404,7 @@
   "p_model": 0.486,
   "p_market": 0.422,
   "ev": 0.104,
-  "result": null,
-  "score": null
+  "result": "loss",
+  "score": "1–3"
  }
 ]
