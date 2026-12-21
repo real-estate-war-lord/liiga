@@ -1374,5 +1374,37 @@
   "ev": 0.132,
   "result": "loss",
   "score": "4–7"
+ },
+ {
+  "id": "2026-12-21-Sport-Tappara",
+  "date": "2026-12-21",
+  "home": "Sport",
+  "away": "Tappara",
+  "model": "V2",
+  "registered": "2026-12-21T13:51+0200",
+  "pick": "1",
+  "pickLabel": "Sport (1)",
+  "odds": 3.7,
+  "p_model": 0.291,
+  "p_market": 0.26,
+  "ev": 0.076,
+  "result": null,
+  "score": null
+ },
+ {
+  "id": "2026-12-21-TPS-Karpat",
+  "date": "2026-12-21",
+  "home": "TPS",
+  "away": "Kärpät",
+  "model": "V2",
+  "registered": "2026-12-21T13:51+0200",
+  "pick": "1",
+  "pickLabel": "TPS (1)",
+  "odds": 2.27,
+  "p_model": 0.486,
+  "p_market": 0.422,
+  "ev": 0.104,
+  "result": null,
+  "score": null
  }
 ]
