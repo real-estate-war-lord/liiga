@@ -1628,8 +1628,8 @@
   "p_model": 0.413,
   "p_market": 0.324,
   "ev": 0.206,
-  "result": null,
-  "score": null
+  "result": "win",
+  "score": "3–5"
  },
  {
   "id": "2026-12-29-Jokerit-KEspoo",
@@ -1645,7 +1645,7 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "4–1"
  },
  {
   "id": "2026-12-29-Pelicans-KalPa",
@@ -1661,7 +1661,7 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "5–2"
  },
  {
   "id": "2026-12-29-Assat-Jukurit",
@@ -1677,6 +1677,6 @@
   "p_market": null,
   "ev": null,
   "result": null,
-  "score": null
+  "score": "4–5 vl (60 min 4–4)"
  }
 ]
